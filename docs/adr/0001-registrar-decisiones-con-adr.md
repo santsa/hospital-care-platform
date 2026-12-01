@@ -5,7 +5,7 @@
 
 ## Contexto
 
-Este repositorio es una guía de estudio. El código muestra *qué* se hizo, pero no *por qué* se eligió eso y no otra cosa. Dentro de seis meses (o para quien lo lea en el portfolio) el porqué es lo más valioso.
+El código muestra *qué* se hizo, pero no *por qué* se eligió esa opción frente a otras. Sin ese contexto, las decisiones se cuestionan o se revierten sin conocer sus motivos.
 
 ## Decisión
 
@@ -18,11 +18,11 @@ Cada decisión relevante (arquitectura, librería, convención, infraestructura)
 
 ## Consecuencias
 
-- ✅ El historial de decisiones se lee como un libro.
+- ✅ Queda un historial trazable de decisiones.
 - ✅ Obliga a pensar alternativas antes de decidir.
 - ⚠️ Hay que tener disciplina para escribirlos. `CLAUDE.md` lo exige.
 
-## Para estudiar
+## Referencias
 
 - Michael Nygard, *Documenting Architecture Decisions* (2011).
 - https://adr.github.io/

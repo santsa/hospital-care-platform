@@ -12,7 +12,7 @@ import static com.tngtech.archunit.library.Architectures.onionArchitecture;
  * Reglas de arquitectura del servicio, ejecutadas como tests (ver ADR-0002 y ADR-0005).
  *
  * <p>Si alguien rompe la arquitectura hexagonal, {@code ./mvnw verify} falla.
- * Las reglas se escriben ahora, con los paquetes aún vacíos, para que vigilen
+ * Las reglas admiten paquetes vacíos, de modo que se aplican
  * desde el primer commit con código real.
  */
 @AnalyzeClasses(packages = "com.hospitalcare.emergency.arrival",

@@ -16,21 +16,21 @@ Necesitamos un esqueleto que compile desde el primer día y una forma de asegura
   2. El dominio no depende de Spring, FHIR, Kafka, Jackson ni Jakarta.
   3. Los adaptadores de entrada no usan adaptadores de salida.
 - Las reglas usan `allowEmptyShould(true)` porque los paquetes aún están vacíos. Vigilan desde ya y se activan solas en cuanto aparece código.
-- El servicio arranca solo con `spring-boot-starter`. Web, Kafka, FHIR y Security se añaden en el paso 2, cada uno cuando lo pida un test.
+- El servicio arranca solo con `spring-boot-starter`. Web, Kafka, FHIR y Security se añaden en la fase 2, cada uno cuando lo requiera un test.
 
 ## Alternativas consideradas
 
-- **Gestionar versiones a mano con un BOM propio:** más control, más mantenimiento; no aporta nada en un tutorial.
+- **Gestionar versiones a mano con un BOM propio:** más control, más mantenimiento, sin beneficio claro mientras Spring Boot cubra las dependencias.
 - **Revisión manual de la arquitectura en los PR:** no escala y falla en silencio.
 - **Módulos Maven separados por capa (`arrival-domain`, `arrival-adapter`…):** el compilador impediría las dependencias prohibidas, pero triplica los `pom.xml` desde el principio. Si el proyecto crece, podemos migrar a ese modelo con un nuevo ADR.
 
 ## Consecuencias
 
-- ✅ `./mvnw verify` falla si alguien mete Spring en el dominio. Lo comprobamos: una clase `@Component` en `domain` rompe el build con un mensaje claro.
+- ✅ `./mvnw verify` falla si alguien mete Spring en el dominio. Verificado: una clase `@Component` en `domain` rompe el build con un mensaje explícito.
 - ✅ Cada servicio nuevo copia `HexagonalArchitectureTest` y queda protegido.
 - ⚠️ Las reglas están duplicadas por servicio. Cuando haya un segundo servicio, se extraerán a un módulo de test compartido.
 
-## Para estudiar
+## Referencias
 
 - https://www.archunit.org/userguide/html/000_Index.html (sección *Architectures*).
 - Spring Boot 4: *dependency management* y `spring-boot-starter-parent`.

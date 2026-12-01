@@ -19,7 +19,7 @@
             <groupId>com.hospitalcare</groupId>
             <artifactId>shared-kernel</artifactId>
         </dependency>
-        <!-- Mínimo para arrancar. REST, Kafka, FHIR y Security llegan en el paso 2. -->
+        <!-- Mínimo para arrancar. REST, Kafka, FHIR y Security se incorporan en la fase 2. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>

@@ -21,7 +21,7 @@
     <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Hospital Care Platform</name>
-    <description>Plataforma hospitalaria modular. Guía de estudio.</description>
+    <description>Plataforma hospitalaria modular basada en microservicios y HL7 FHIR R4.</description>
 
     <!-- Cada módulo clínico es una carpeta. Añadir uno nuevo = una línea aquí. -->
     <modules>

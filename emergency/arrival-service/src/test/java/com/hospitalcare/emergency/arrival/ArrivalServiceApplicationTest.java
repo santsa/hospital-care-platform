@@ -5,7 +5,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 /**
  * Test de humo: comprueba que el contexto de Spring arranca.
- * Es el primer test que se pone en rojo si la configuración se rompe.
+ * Detecta errores de configuración en el arranque.
  */
 @SpringBootTest
 class ArrivalServiceApplicationTest {

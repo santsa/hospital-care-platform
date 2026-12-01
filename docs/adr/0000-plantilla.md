@@ -21,6 +21,6 @@ Lo que hemos decidido, en una o dos frases claras.
 - ✅ Lo que ganamos.
 - ⚠️ Lo que cuesta o lo que habrá que vigilar.
 
-## Para estudiar
+## Referencias
 
-Enlaces o conceptos para profundizar.
+Enlaces relevantes.

@@ -24,7 +24,7 @@ Las dependencias apuntan siempre hacia el dominio. Se verifica con tests de Arch
 ## Alternativas consideradas
 
 - **Arquitectura en capas clásica (controller → service → repository):** más simple, pero el servicio acaba dependiendo de JPA, DTOs y frameworks; el dominio se vuelve anémico.
-- **Clean Architecture con más capas:** misma idea con más ceremonia; para un tutorial añade complejidad sin ganar claridad.
+- **Clean Architecture con más capas:** misma idea con más ceremonia; añade capas sin beneficio claro al tamaño actual del sistema.
 
 ## Consecuencias
 
@@ -33,7 +33,7 @@ Las dependencias apuntan siempre hacia el dominio. Se verifica con tests de Arch
 - ✅ La misma plantilla sirve para cualquier módulo futuro.
 - ⚠️ Más clases (puertos, mapeadores). Es el precio de la separación y lo asumimos.
 
-## Para estudiar
+## Referencias
 
 - Alistair Cockburn, *Hexagonal Architecture* (2005).
 - Tom Hombergs, *Get Your Hands Dirty on Clean Architecture*.
