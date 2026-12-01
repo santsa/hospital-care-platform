@@ -47,7 +47,7 @@ sequenceDiagram
 
 Cada flecha hacia Kafka es un **evento de dominio** publicado. Los servicios no se llaman entre sí directamente: así un módulo futuro (p. ej. hospitalización) puede escuchar `AdmissionDecided` sin que urgencias sepa que existe.
 
-### Triaje Manchester en una tabla
+### Niveles de triaje Manchester
 
 | Nivel | Color | Nombre | Tiempo máximo de atención |
 |---|---|---|---|
@@ -117,8 +117,8 @@ Los tests de ArchUnit fallarán si un módulo importa código de otro.
 
 ## 6. Seguridad
 
-Spring Security 7 como *resource server* OAuth2/JWT. Roles orientativos: `ADMISSION_CLERK`, `TRIAGE_NURSE`, `PHYSICIAN`. Se introduce de forma básica en el paso 2 y se amplía después.
+Spring Security 7 como *resource server* OAuth2/JWT. Roles orientativos: `ADMISSION_CLERK`, `TRIAGE_NURSE`, `PHYSICIAN`. Se introduce de forma básica en la fase 2 y se amplía después.
 
 ## 7. Despliegue
 
-En local, `docker-compose` levanta Kafka y un servidor HAPI FHIR R4. En AWS (último paso) se evaluará ECS Fargate + Amazon MSK + HealthLake o HAPI en contenedor, con su propio ADR.
+En local, `docker-compose` levanta Kafka y un servidor HAPI FHIR R4. En AWS (fase 4) se evaluará ECS Fargate + Amazon MSK + HealthLake o HAPI en contenedor, con su propio ADR.

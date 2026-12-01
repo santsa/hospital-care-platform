@@ -11,7 +11,7 @@ Una plataforma hospitalaria modular basada en microservicios. El primer módulo 
 - **Pasos pequeños.** Un PR resuelve una sola cosa y se puede revisar en pocos minutos.
 - **Explica cada decisión.** Toda decisión de arquitectura, librería o convención se documenta como ADR en `docs/adr/` (ver plantilla `0000-plantilla.md`). El PR enlaza su ADR.
 - **TDD estricto en el dominio.** Rojo → verde → refactor. El test se escribe antes que el código de producción.
-- **No adelantar pasos del roadmap.** Si algo pertenece a un paso posterior, se anota en el roadmap y no se implementa.
+- **No adelantar fases del roadmap.** Si algo pertenece a una fase posterior, se anota en el roadmap y no se implementa.
 
 ## Reglas de arquitectura (no negociables)
 
@@ -35,4 +35,4 @@ Una plataforma hospitalaria modular basada en microservicios. El primer módulo 
 
 ## Comandos
 
-> Se completarán cuando exista el esqueleto Maven (paso 1, PR 2).
+> Se completarán cuando exista el esqueleto Maven (fase 1, PR 2).
