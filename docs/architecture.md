@@ -8,11 +8,12 @@ The platform is split into **clinical modules** (bounded contexts, in DDD terms)
 
 ```
 hospital-care-platform/
+├── pom.xml                    Parent POM (Spring Boot 4.2, shared versions)
 ├── shared-kernel/             Minimal types shared by all modules
 ├── emergency/                 Emergency department module (first module)
 │   ├── arrival-service/       Patient arrival and registration
-│   ├── triage-service/        Manchester triage (AI-assisted)
-│   └── consultation-service/  Consultation, prior results, admission decision
+│   ├── (triage-service/)      Phase 3: Manchester triage (AI-assisted)
+│   └── (consultation-service/) Phase 4: consultation, prior results, admission decision
 ├── (inpatient/)               Future: inpatient care
 ├── (obstetrics/)              Future: obstetrics
 ├── (primary-care/)            Future: primary care
@@ -86,7 +87,7 @@ adapter ──▶ application ──▶ domain
 - The **application** layer orchestrates: it receives a request through an inbound port, uses the domain and talks to the outside world through outbound ports.
 - **Adapters** are interchangeable. Replacing Claude with Ollama, or Kafka with another broker, means writing a new adapter without touching the domain.
 
-Rationale: [ADR-0002](adr/0002-hexagonal-architecture.md).
+Rationale: [ADR-0002](adr/0002-hexagonal-architecture.md). The rules are enforced on every build with ArchUnit ([ADR-0005](adr/0005-spring-boot-4-and-archunit.md)).
 
 ## 4. FHIR and AI
 

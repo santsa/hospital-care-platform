@@ -8,8 +8,8 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 
 | PR | Scope | Status |
 |---|---|---|
-| 1 | README, `CLAUDE.md`, `architecture.md`, this roadmap, ADRs 0001-0004 | 🚧 |
-| 2 | Maven multi-module skeleton (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, first ArchUnit test | ⏳ |
+| 1 | README, `CLAUDE.md`, `architecture.md`, this roadmap, ADRs 0001-0004 | ✅ |
+| 2 | Maven multi-module skeleton (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, ArchUnit rules, ADR 0005 | 🚧 |
 | 3 | `docker-compose` with Kafka (KRaft mode) and HAPI FHIR R4 for local development | ⏳ |
 
 ## Phase 2: Emergency arrival (`arrival-service`) with TDD ⏳

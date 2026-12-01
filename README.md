@@ -29,6 +29,14 @@ The platform is designed to grow with new clinical modules (inpatient care, obst
 - [Roadmap](docs/roadmap.md)
 - [Architecture Decision Records](docs/adr/)
 
+## Build
+
+Requirements: Java 21.
+
+```bash
+./mvnw verify
+```
+
 ## Status
 
 Under active development. See the [roadmap](docs/roadmap.md).

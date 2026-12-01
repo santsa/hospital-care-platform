@@ -34,4 +34,12 @@ A modular hospital platform built on microservices. The first module is the emer
 
 ## Commands
 
-> To be completed once the Maven skeleton exists (phase 1, PR 2).
+Requirements: Java 21. Maven is not required; use the wrapper.
+
+```bash
+./mvnw verify                                    # build and run all tests, including ArchUnit rules
+./mvnw -pl emergency/arrival-service -am verify  # a single service and its dependencies
+./mvnw -pl emergency/arrival-service spring-boot:run
+```
+
+Every new service ships its own `HexagonalArchitectureTest` with the base package adjusted.
