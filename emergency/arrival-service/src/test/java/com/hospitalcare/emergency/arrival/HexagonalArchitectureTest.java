@@ -9,11 +9,10 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.onionArchitecture;
 
 /**
- * Reglas de arquitectura del servicio, ejecutadas como tests (ver ADR-0002 y ADR-0005).
+ * Architecture rules for this service, enforced as tests (see ADR-0002 and ADR-0005).
  *
- * <p>Si alguien rompe la arquitectura hexagonal, {@code ./mvnw verify} falla.
- * Las reglas admiten paquetes vacíos, de modo que se aplican
- * desde el primer commit con código real.
+ * <p>Any violation of the hexagonal architecture makes {@code ./mvnw verify} fail.
+ * Rules allow empty packages so they apply as soon as real code is added.
  */
 @AnalyzeClasses(packages = "com.hospitalcare.emergency.arrival",
         importOptions = ImportOption.DoNotIncludeTests.class)
@@ -21,7 +20,7 @@ class HexagonalArchitectureTest {
 
     private static final String BASE = "com.hospitalcare.emergency.arrival";
 
-    /** Las dependencias apuntan siempre hacia el dominio: adapter → application → domain. */
+    /** Dependencies always point inwards: adapter → application → domain. */
     @ArchTest
     static final ArchRule dependencies_point_inwards = onionArchitecture()
             .domainModels(BASE + ".domain..")
@@ -31,7 +30,7 @@ class HexagonalArchitectureTest {
             .withOptionalLayers(true)
             .allowEmptyShould(true);
 
-    /** El dominio es Java puro: ni Spring, ni FHIR, ni Kafka, ni Jackson, ni Jakarta. */
+    /** The domain is plain Java: no Spring, FHIR, Kafka, Jackson or Jakarta. */
     @ArchTest
     static final ArchRule domain_is_framework_free = noClasses()
             .that().resideInAPackage(BASE + ".domain..")
@@ -45,7 +44,7 @@ class HexagonalArchitectureTest {
                     "jakarta..")
             .allowEmptyShould(true);
 
-    /** Los adaptadores de entrada no hablan directamente con los de salida: pasan por un puerto. */
+    /** Inbound adapters never call outbound adapters directly; they go through a port. */
     @ArchTest
     static final ArchRule inbound_adapters_do_not_use_outbound_adapters = noClasses()
             .that().resideInAPackage(BASE + ".adapter.in..")

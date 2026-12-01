@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <!--
-        POM padre de toda la plataforma (ver ADR-0003).
-        Hereda de spring-boot-starter-parent para obtener versiones de dependencias
-        y configuración de plugins coherentes en todos los módulos.
+        Parent POM for the whole platform (see ADR-0003).
+        Inherits from spring-boot-starter-parent for consistent dependency
+        versions and plugin configuration across all modules.
     -->
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -21,9 +21,9 @@
     <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Hospital Care Platform</name>
-    <description>Plataforma hospitalaria modular basada en microservicios y HL7 FHIR R4.</description>
+    <description>Modular hospital platform based on microservices and HL7 FHIR R4.</description>
 
-    <!-- Cada módulo clínico es una carpeta. Añadir uno nuevo = una línea aquí. -->
+    <!-- One directory per clinical module. -->
     <modules>
         <module>shared-kernel</module>
         <module>emergency</module>
@@ -34,7 +34,7 @@
         <archunit.version>1.5.1</archunit.version>
     </properties>
 
-    <!-- Versiones centralizadas que no gestiona Spring Boot. -->
+    <!-- Centralized versions not managed by Spring Boot. -->
     <dependencyManagement>
         <dependencies>
             <dependency>

@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * Punto de arranque del servicio de llegada a urgencias.
+ * Entry point of the emergency arrival service.
  *
- * <p>Esta clase es "infraestructura": solo arranca Spring. Vive en el paquete raíz
- * para que Spring escanee {@code domain}, {@code application} y {@code adapter}.
+ * <p>Lives in the root package so component scanning covers
+ * {@code domain}, {@code application} and {@code adapter}.
  */
 @SpringBootApplication
 public class ArrivalServiceApplication {

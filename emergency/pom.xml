@@ -10,13 +10,13 @@
         <version>0.1.0-SNAPSHOT</version>
     </parent>
 
-    <!-- Módulo clínico de urgencias: agrupa sus microservicios. -->
+    <!-- Emergency clinical module: groups its microservices. -->
     <artifactId>emergency</artifactId>
     <packaging>pom</packaging>
     <name>Emergency</name>
 
     <modules>
         <module>arrival-service</module>
-        <!-- Previstos: triage-service, consultation-service -->
+        <!-- Planned: triage-service, consultation-service -->
     </modules>
 </project>

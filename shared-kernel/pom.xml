@@ -11,8 +11,8 @@
     </parent>
 
     <!--
-        Shared kernel: tipos mínimos compartidos por todos los módulos clínicos.
-        Java puro, SIN dependencias de framework. Si algo necesita Spring, no va aquí.
+        Shared kernel: minimal types shared by all clinical modules.
+        Plain Java with no framework dependencies.
     -->
     <artifactId>shared-kernel</artifactId>
     <name>Shared Kernel</name>

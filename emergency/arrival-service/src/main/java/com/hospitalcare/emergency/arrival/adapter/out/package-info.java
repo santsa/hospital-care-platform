@@ -1,4 +1,4 @@
 /**
- * Adaptadores de salida (FHIR, Kafka, IA): implementan los puertos de salida con tecnología concreta.
+ * Outbound adapters (FHIR, Kafka, AI): implement outbound ports with concrete technology.
  */
 package com.hospitalcare.emergency.arrival.adapter.out;

@@ -1,4 +1,4 @@
 /**
- * Adaptadores de entrada (REST, Kafka): traducen peticiones externas a llamadas a puertos de entrada.
+ * Inbound adapters (REST, Kafka): translate external requests into inbound port calls.
  */
 package com.hospitalcare.emergency.arrival.adapter.in;

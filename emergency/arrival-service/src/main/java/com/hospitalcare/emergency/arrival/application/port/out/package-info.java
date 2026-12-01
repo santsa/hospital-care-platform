@@ -1,4 +1,4 @@
 /**
- * Puertos de salida: lo que el servicio necesita del exterior (FHIR, Kafka...), expresado como interfaces.
+ * Outbound ports: what the service needs from the outside world (FHIR, Kafka...), expressed as interfaces.
  */
 package com.hospitalcare.emergency.arrival.application.port.out;

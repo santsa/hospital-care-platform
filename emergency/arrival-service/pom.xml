@@ -10,7 +10,7 @@
         <version>0.1.0-SNAPSHOT</version>
     </parent>
 
-    <!-- Microservicio de llegada y registro del paciente en urgencias. -->
+    <!-- Emergency department patient arrival and registration service. -->
     <artifactId>emergency-arrival-service</artifactId>
     <name>Emergency :: Arrival Service</name>
 
@@ -19,7 +19,7 @@
             <groupId>com.hospitalcare</groupId>
             <artifactId>shared-kernel</artifactId>
         </dependency>
-        <!-- Mínimo para arrancar. REST, Kafka, FHIR y Security se incorporan en la fase 2. -->
+        <!-- Minimal runtime. REST, Kafka, FHIR and Security are added in phase 2. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>

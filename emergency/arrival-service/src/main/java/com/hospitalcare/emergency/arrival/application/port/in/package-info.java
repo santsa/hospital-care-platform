@@ -1,4 +1,4 @@
 /**
- * Puertos de entrada: casos de uso que este servicio ofrece al exterior.
+ * Inbound ports: use cases this service exposes.
  */
 package com.hospitalcare.emergency.arrival.application.port.in;

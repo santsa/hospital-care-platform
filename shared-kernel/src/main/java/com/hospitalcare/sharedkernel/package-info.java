@@ -1,9 +1,8 @@
 /**
- * Shared kernel de la plataforma.
+ * Platform shared kernel.
  *
- * <p>Contendrá solo lo que todos los módulos clínicos necesitan de verdad
- * (identificadores comunes, contrato base de los eventos de dominio).
- * Se irá llenando cuando un caso real lo pida, nunca "por si acaso".
- * Ver ADR-0003.
+ * <p>Holds only what every clinical module genuinely needs (common identifiers,
+ * base contract for domain events). Types are added when a concrete use case
+ * requires them. See ADR-0003.
  */
 package com.hospitalcare.sharedkernel;

@@ -1,4 +1,4 @@
 /**
- * Dominio: modelo y reglas de negocio de la llegada a urgencias. Java puro, sin frameworks.
+ * Domain model and business rules for emergency arrival. Plain Java, framework-free.
  */
 package com.hospitalcare.emergency.arrival.domain;
