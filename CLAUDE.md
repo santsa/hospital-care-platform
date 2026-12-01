@@ -4,13 +4,13 @@ Instrucciones para asistentes de IA (y para humanos) que trabajen en este reposi
 
 ## Qué es este proyecto
 
-Una plataforma hospitalaria modular que se construye **como tutorial**. El primer módulo es urgencias (`emergency`). Lee primero `docs/architecture.md` y `docs/roadmap.md`.
+Una plataforma hospitalaria modular basada en microservicios. El primer módulo es urgencias (`emergency`). Lee primero `docs/architecture.md` y `docs/roadmap.md`.
 
 ## Forma de trabajar
 
 - **Pasos pequeños.** Un PR resuelve una sola cosa y se puede revisar en pocos minutos.
 - **Explica cada decisión.** Toda decisión de arquitectura, librería o convención se documenta como ADR en `docs/adr/` (ver plantilla `0000-plantilla.md`). El PR enlaza su ADR.
-- **TDD estricto en el dominio.** Rojo → verde → refactor. El test se escribe antes que el código de producción, y el historial de commits lo debe reflejar cuando sea didáctico.
+- **TDD estricto en el dominio.** Rojo → verde → refactor. El test se escribe antes que el código de producción.
 - **No adelantar pasos del roadmap.** Si algo pertenece a un paso posterior, se anota en el roadmap y no se implementa.
 
 ## Reglas de arquitectura (no negociables)
@@ -27,7 +27,8 @@ Una plataforma hospitalaria modular que se construye **como tutorial**. El prime
 ## Convenciones
 
 - Código, nombres de clases, paquetes, commits y API: **inglés**.
-- Documentación, ADR y explicaciones del tutorial: **español**.
+- Documentación y ADR: **español**.
+- Ni el repositorio ni las descripciones de PR llevan tono de tutorial: nada de secciones tipo "qué aprenderás" o "qué estudiar". Formato profesional estándar.
 - Paquete raíz: `com.hospitalcare.<modulo>.<servicio>`.
 - Commits con [Conventional Commits](https://www.conventionalcommits.org/es/) (`feat:`, `test:`, `docs:`, `refactor:`, `chore:`).
 - Datos de pacientes siempre ficticios.

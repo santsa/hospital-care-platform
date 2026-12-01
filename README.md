@@ -1,6 +1,6 @@
 # hospital-care-platform
 
-Plataforma hospitalaria modular construida **paso a paso como guía de estudio**.
+Plataforma hospitalaria modular basada en microservicios, arquitectura hexagonal e interoperabilidad HL7 FHIR R4.
 
 El primer módulo simula el **circuito de urgencias hospitalarias**:
 
@@ -23,17 +23,14 @@ La plataforma está pensada para crecer con nuevos módulos (hospitalización, o
 | Metodología | TDD |
 | Despliegue | AWS |
 
-## Cómo leer este repositorio
+## Documentación
 
-Cada avance llega en un **pull request pequeño** y cada decisión importante queda explicada en un ADR (*Architecture Decision Record*).
-
-1. [`docs/architecture.md`](docs/architecture.md): la visión general y cómo encajan las piezas.
-2. [`docs/roadmap.md`](docs/roadmap.md): el orden en que se construye todo y en qué paso estamos.
-3. [`docs/adr/`](docs/adr/): el *porqué* de cada decisión, en orden cronológico.
-4. El historial de PRs: cada uno es una lección.
+- [Arquitectura](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Architecture Decision Records](docs/adr/)
 
 ## Estado
 
-🚧 Paso 1: cimientos y documentación. Consulta el [roadmap](docs/roadmap.md).
+En desarrollo. Ver [roadmap](docs/roadmap.md).
 
-> Proyecto educativo. Los datos clínicos son ficticios y el sistema no está pensado para uso asistencial real.
+> Los datos clínicos son ficticios. El sistema no está certificado para uso asistencial.

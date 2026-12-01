@@ -5,7 +5,7 @@
 
 ## Contexto
 
-Queremos varios microservicios (llegada, triaje, consulta) y, en el futuro, módulos clínicos completos (hospitalización, obstetricia, atención primaria). Para un tutorial y un portfolio interesa poder verlo y compilarlo todo en un único sitio.
+Queremos varios microservicios (llegada, triaje, consulta) y, en el futuro, módulos clínicos completos (hospitalización, obstetricia, atención primaria). Interesa versionar, compilar y probar toda la plataforma de forma coherente.
 
 ## Decisión
 
@@ -18,8 +18,8 @@ Queremos varios microservicios (llegada, triaje, consulta) y, en el futuro, mód
 
 ## Alternativas consideradas
 
-- **Un repositorio por microservicio:** realista en empresas grandes, pero dificulta seguir el tutorial y duplica configuración.
-- **Gradle:** igual de válido; Maven es más habitual en el ecosistema Spring/sanitario y su XML es más explícito para aprender.
+- **Un repositorio por microservicio:** aporta despliegue independiente, pero duplica configuración y complica los cambios transversales en esta fase.
+- **Gradle:** igual de válido; Maven es más habitual en el ecosistema Spring/sanitario y su modelo declarativo es más predecible.
 - **Organizar por capa técnica (`services/`, `libs/`):** oculta los bounded contexts, que es justo lo que queremos que se vea.
 
 ## Consecuencias
@@ -28,7 +28,7 @@ Queremos varios microservicios (llegada, triaje, consulta) y, en el futuro, mód
 - ✅ Añadir un módulo es añadir una carpeta y una línea en el `pom.xml` padre.
 - ⚠️ Riesgo de acoplar módulos por comodidad. Lo evitan las reglas de ArchUnit y la revisión de `shared-kernel`.
 
-## Para estudiar
+## Referencias
 
 - Eric Evans, *Domain-Driven Design*: bounded contexts y shared kernel.
 - Maven: *Multi-module projects* y *dependencyManagement*.

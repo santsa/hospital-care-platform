@@ -1,6 +1,6 @@
 # Roadmap
 
-El proyecto avanza en **pasos**, y cada paso en **PRs pequeños**. Cada PR es una lección: explica qué se hace, por qué, y enlaza su ADR cuando hay una decisión nueva.
+El desarrollo se organiza en fases incrementales. Cada fase se entrega en PRs pequeños y las decisiones relevantes se registran como ADR.
 
 Leyenda: ✅ hecho · 🚧 en curso · ⏳ pendiente
 
@@ -12,8 +12,6 @@ Leyenda: ✅ hecho · 🚧 en curso · ⏳ pendiente
 | 2 | Esqueleto Maven multimódulo (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, primer test de ArchUnit | ⏳ |
 | 3 | `docker-compose` con Kafka (modo KRaft) y HAPI FHIR R4 para desarrollo local | ⏳ |
 
-**Qué aprenderás:** qué es un ADR, cómo se organiza un monorepo con varios bounded contexts, cómo se hacen cumplir las reglas de arquitectura con tests.
-
 ## Paso 2: Llegada a urgencias (`arrival-service`) con TDD ⏳
 
 1. Dominio guiado por tests: `Patient`, `EmergencyEncounter`, invariantes (rojo → verde → refactor).
@@ -24,8 +22,6 @@ Leyenda: ✅ hecho · 🚧 en curso · ⏳ pendiente
 6. Spring Security básico (JWT, rol `ADMISSION_CLERK`).
 7. Tests de integración con Testcontainers.
 
-**Qué aprenderás:** TDD de verdad, puertos y adaptadores, mapeo dominio ↔ FHIR, eventos de dominio.
-
 ## Paso 3: Triaje Manchester con IA (`triage-service`) ⏳
 
 1. Dominio: diagramas de presentación, discriminadores y prioridades (reglas deterministas, muy testeadas).
@@ -34,8 +30,6 @@ Leyenda: ✅ hecho · 🚧 en curso · ⏳ pendiente
 4. Proveedor configurable por perfil: Claude, Ollama y Bedrock.
 5. Comportamiento si la IA falla (fallback a reglas).
 6. Publicar `PatientTriaged`.
-
-**Qué aprenderás:** por qué la IA va fuera del núcleo, cómo cambiar de proveedor sin tocar el dominio, cómo testear código que usa LLMs.
 
 ## Paso 4: Consulta, decisión de ingreso y AWS ⏳
 
