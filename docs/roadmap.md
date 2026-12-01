@@ -1,0 +1,44 @@
+# Roadmap
+
+Development is organized in incremental phases. Each phase is delivered through small PRs, and relevant decisions are recorded as ADRs.
+
+Legend: ✅ done · 🚧 in progress · ⏳ planned
+
+## Phase 1: Foundations and documentation 🚧
+
+| PR | Scope | Status |
+|---|---|---|
+| 1 | README, `CLAUDE.md`, `architecture.md`, this roadmap, ADRs 0001-0004 | 🚧 |
+| 2 | Maven multi-module skeleton (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, first ArchUnit test | ⏳ |
+| 3 | `docker-compose` with Kafka (KRaft mode) and HAPI FHIR R4 for local development | ⏳ |
+
+## Phase 2: Emergency arrival (`arrival-service`) with TDD ⏳
+
+1. Test-driven domain: `Patient`, `EmergencyEncounter`, invariants.
+2. Inbound port `RegisterArrivalUseCase` and application service.
+3. REST adapter `POST /arrivals`.
+4. FHIR adapter: `Patient` and `Encounter` on HAPI FHIR.
+5. Kafka adapter: publish `PatientArrived`.
+6. Basic Spring Security (JWT, `ADMISSION_CLERK` role).
+7. Integration tests with Testcontainers.
+
+## Phase 3: AI-assisted Manchester triage (`triage-service`) ⏳
+
+1. Domain: presentation flowcharts, discriminators and priorities (deterministic, thoroughly tested rules).
+2. Consume `PatientArrived` from Kafka.
+3. `TriageAdvisor` port and Spring AI 2.0 adapter.
+4. Provider selectable per profile: Claude, Ollama and Bedrock.
+5. Fallback behaviour when the AI is unavailable (rules only).
+6. Publish `PatientTriaged`.
+
+## Phase 4: Consultation, admission decision and AWS ⏳
+
+To be detailed when phase 3 closes. Covers reading `Observation` and `Condition` from FHIR, the admission decision, the `AdmissionDecided` event and AWS deployment.
+
+## Future modules ⏳
+
+- `inpatient`: inpatient care (consumes `AdmissionDecided`).
+- `obstetrics`: obstetric emergencies and labour ward.
+- `primary-care`: primary care and referrals.
+
+See [architecture.md §5](architecture.md#5-adding-a-new-module).
