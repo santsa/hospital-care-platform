@@ -1,44 +1,44 @@
 # Roadmap
 
-El desarrollo se organiza en fases incrementales. Cada fase se entrega en PRs pequeños y las decisiones relevantes se registran como ADR.
+Development is organized in incremental phases. Each phase is delivered through small PRs, and relevant decisions are recorded as ADRs.
 
-Leyenda: ✅ hecho · 🚧 en curso · ⏳ pendiente
+Legend: ✅ done · 🚧 in progress · ⏳ planned
 
-## Fase 1: Cimientos y documentación 🚧
+## Phase 1: Foundations and documentation 🚧
 
-| PR | Contenido | Estado |
+| PR | Scope | Status |
 |---|---|---|
-| 1 | README, `CLAUDE.md`, `architecture.md`, este roadmap, ADR 0001-0004 | ✅ |
-| 2 | Esqueleto Maven multimódulo (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, reglas de ArchUnit, ADR 0005 | 🚧 |
-| 3 | `docker-compose` con Kafka (modo KRaft) y HAPI FHIR R4 para desarrollo local | ⏳ |
+| 1 | README, `CLAUDE.md`, `architecture.md`, this roadmap, ADRs 0001-0004 | ✅ |
+| 2 | Maven multi-module skeleton (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, ArchUnit rules, ADR 0005 | 🚧 |
+| 3 | `docker-compose` with Kafka (KRaft mode) and HAPI FHIR R4 for local development | ⏳ |
 
-## Fase 2: Llegada a urgencias (`arrival-service`) con TDD ⏳
+## Phase 2: Emergency arrival (`arrival-service`) with TDD ⏳
 
-1. Dominio guiado por tests: `Patient`, `EmergencyEncounter`, invariantes (rojo → verde → refactor).
-2. Puerto de entrada `RegisterArrivalUseCase` y servicio de aplicación.
-3. Adaptador REST `POST /arrivals`.
-4. Adaptador FHIR: `Patient` y `Encounter` en HAPI FHIR.
-5. Adaptador Kafka: publicar `PatientArrived`.
-6. Spring Security básico (JWT, rol `ADMISSION_CLERK`).
-7. Tests de integración con Testcontainers.
+1. Test-driven domain: `Patient`, `EmergencyEncounter`, invariants.
+2. Inbound port `RegisterArrivalUseCase` and application service.
+3. REST adapter `POST /arrivals`.
+4. FHIR adapter: `Patient` and `Encounter` on HAPI FHIR.
+5. Kafka adapter: publish `PatientArrived`.
+6. Basic Spring Security (JWT, `ADMISSION_CLERK` role).
+7. Integration tests with Testcontainers.
 
-## Fase 3: Triaje Manchester con IA (`triage-service`) ⏳
+## Phase 3: AI-assisted Manchester triage (`triage-service`) ⏳
 
-1. Dominio: diagramas de presentación, discriminadores y prioridades (reglas deterministas, muy testeadas).
-2. Consumir `PatientArrived` desde Kafka.
-3. Puerto `TriageAdvisor` y adaptador Spring AI 2.0.
-4. Proveedor configurable por perfil: Claude, Ollama y Bedrock.
-5. Comportamiento si la IA falla (fallback a reglas).
-6. Publicar `PatientTriaged`.
+1. Domain: presentation flowcharts, discriminators and priorities (deterministic, thoroughly tested rules).
+2. Consume `PatientArrived` from Kafka.
+3. `TriageAdvisor` port and Spring AI 2.0 adapter.
+4. Provider selectable per profile: Claude, Ollama and Bedrock.
+5. Fallback behaviour when the AI is unavailable (rules only).
+6. Publish `PatientTriaged`.
 
-## Fase 4: Consulta, decisión de ingreso y AWS ⏳
+## Phase 4: Consultation, admission decision and AWS ⏳
 
-Se detallará al cerrar la fase 3. Incluirá la lectura de `Observation` y `Condition` desde FHIR, la decisión de ingreso, el evento `AdmissionDecided` y el despliegue en AWS.
+To be detailed when phase 3 closes. Covers reading `Observation` and `Condition` from FHIR, the admission decision, the `AdmissionDecided` event and AWS deployment.
 
-## Más allá: otros módulos ⏳
+## Future modules ⏳
 
-- `inpatient`: hospitalización (escucha `AdmissionDecided`).
-- `obstetrics`: urgencias obstétricas y paritorio.
-- `primary-care`: atención primaria y derivaciones.
+- `inpatient`: inpatient care (consumes `AdmissionDecided`).
+- `obstetrics`: obstetric emergencies and labour ward.
+- `primary-care`: primary care and referrals.
 
-Ver [architecture.md §5](architecture.md#5-cómo-se-añade-un-módulo-nuevo).
+See [architecture.md §5](architecture.md#5-adding-a-new-module).

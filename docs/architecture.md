@@ -1,125 +1,125 @@
-# Arquitectura
+# Architecture
 
-Este documento explica **cómo está organizada la plataforma y por qué**. Las decisiones concretas están razonadas en los [ADR](adr/).
+This document describes **how the platform is organized and why**. Individual decisions are recorded in the [ADRs](adr/).
 
-## 1. Visión general
+## 1. Overview
 
-La plataforma se divide en **módulos clínicos** (bounded contexts en terminología DDD). Cada módulo agrupa uno o varios **microservicios**, y cada microservicio sigue una **arquitectura hexagonal**.
+The platform is split into **clinical modules** (bounded contexts, in DDD terms). Each module contains one or more **microservices**, and each microservice follows a **hexagonal architecture**.
 
 ```
 hospital-care-platform/
-├── pom.xml                   POM padre (Spring Boot 4.2, versiones comunes)
-├── shared-kernel/            Tipos mínimos compartidos por todos los módulos
-├── emergency/                Módulo de urgencias (el primero)
-│   ├── arrival-service/      Llegada y registro del paciente
-│   ├── (triage-service/)     Paso 3: triaje Manchester (con apoyo de IA)
-│   └── (consultation-service/) Paso 4: consulta, pruebas previas y decisión de ingreso
-├── (inpatient/)              Futuro: hospitalización
-├── (obstetrics/)             Futuro: obstetricia
-├── (primary-care/)           Futuro: atención primaria
-├── infrastructure/           docker-compose local, IaC para AWS
-└── docs/                     Esta documentación y los ADR
+├── pom.xml                    Parent POM (Spring Boot 4.2, shared versions)
+├── shared-kernel/             Minimal types shared by all modules
+├── emergency/                 Emergency department module (first module)
+│   ├── arrival-service/       Patient arrival and registration
+│   ├── (triage-service/)      Phase 3: Manchester triage (AI-assisted)
+│   └── (consultation-service/) Phase 4: consultation, prior results, admission decision
+├── (inpatient/)               Future: inpatient care
+├── (obstetrics/)              Future: obstetrics
+├── (primary-care/)            Future: primary care
+├── infrastructure/            Local docker-compose, AWS infrastructure as code
+└── docs/                      Documentation and ADRs
 ```
 
-## 2. El circuito de urgencias
+## 2. Emergency department workflow
 
 ```mermaid
 sequenceDiagram
-    actor P as Paciente
+    actor P as Patient
     participant A as arrival-service
     participant K as Kafka
     participant T as triage-service
     participant C as consultation-service
-    participant F as Servidor FHIR R4
-    participant IA as LLM (Claude / Ollama / Bedrock)
+    participant F as FHIR R4 server
+    participant AI as LLM (Claude / Ollama / Bedrock)
 
-    P->>A: Llega a urgencias (POST /arrivals)
-    A->>F: Crea/actualiza Patient y Encounter
+    P->>A: Arrives at the ED (POST /arrivals)
+    A->>F: Create/update Patient and Encounter
     A->>K: PatientArrived
     K->>T: PatientArrived
-    T->>IA: Sugerencia de discriminador (opcional)
-    T->>T: Reglas Manchester (dominio decide)
-    T->>K: PatientTriaged (prioridad 1-5)
+    T->>AI: Discriminator suggestion (optional)
+    T->>T: Manchester rules (domain decides)
+    T->>K: PatientTriaged (priority 1-5)
     K->>C: PatientTriaged
-    C->>F: Lee Observation (analíticas) y Condition (diagnósticos previos)
-    C->>C: Decisión: ingreso / alta / observación
+    C->>F: Read Observation (lab results) and Condition (prior diagnoses)
+    C->>C: Decision: admit / discharge / observation
     C->>K: AdmissionDecided
 ```
 
-Cada flecha hacia Kafka es un **evento de dominio** publicado. Los servicios no se llaman entre sí directamente: así un módulo futuro (p. ej. hospitalización) puede escuchar `AdmissionDecided` sin que urgencias sepa que existe.
+Every arrow into Kafka is a published **domain event**. Services never call each other directly, so a future module (e.g. inpatient care) can consume `AdmissionDecided` without the emergency module knowing it exists.
 
-### Niveles de triaje Manchester
+### Manchester triage levels
 
-| Nivel | Color | Nombre | Tiempo máximo de atención |
+| Level | Colour | Name | Maximum waiting time |
 |---|---|---|---|
-| 1 | 🔴 Rojo | Inmediato | 0 min |
-| 2 | 🟠 Naranja | Muy urgente | 10 min |
-| 3 | 🟡 Amarillo | Urgente | 60 min |
-| 4 | 🟢 Verde | Normal | 120 min |
-| 5 | 🔵 Azul | No urgente | 240 min |
+| 1 | 🔴 Red | Immediate | 0 min |
+| 2 | 🟠 Orange | Very urgent | 10 min |
+| 3 | 🟡 Yellow | Urgent | 60 min |
+| 4 | 🟢 Green | Standard | 120 min |
+| 5 | 🔵 Blue | Non-urgent | 240 min |
 
-El sistema Manchester elige un **diagrama de presentación** (p. ej. "dolor torácico") y recorre sus **discriminadores** (p. ej. "dolor intenso", "compromiso de vía aérea") de más a menos grave. El primero que se cumple fija la prioridad.
+The Manchester Triage System selects a **presentation flowchart** (e.g. "chest pain") and evaluates its **discriminators** (e.g. "severe pain", "airway compromise") from most to least severe. The first one that applies sets the priority.
 
-## 3. Arquitectura hexagonal dentro de cada microservicio
+## 3. Hexagonal architecture inside each microservice
 
 ```
 com.hospitalcare.emergency.triage
-├── domain/            Modelo y reglas de negocio. Java puro.
+├── domain/            Model and business rules. Plain Java.
 ├── application/
-│   ├── port/in/       Casos de uso que ofrece el servicio (interfaces)
-│   ├── port/out/      Lo que el servicio necesita del exterior (interfaces)
-│   └── service/       Implementación de los casos de uso
+│   ├── port/in/       Use cases offered by the service (interfaces)
+│   ├── port/out/      What the service needs from the outside (interfaces)
+│   └── service/       Use case implementations
 └── adapter/
-    ├── in/web/        Controladores REST
-    ├── in/messaging/  Consumidores Kafka
-    ├── out/fhir/      Cliente FHIR R4
-    ├── out/messaging/ Productores Kafka
+    ├── in/web/        REST controllers
+    ├── in/messaging/  Kafka consumers
+    ├── out/fhir/      FHIR R4 client
+    ├── out/messaging/ Kafka producers
     └── out/ai/        Spring AI
 ```
 
-**Regla de dependencias:** las flechas siempre apuntan hacia dentro.
+**Dependency rule:** dependencies always point inwards.
 
 ```
 adapter ──▶ application ──▶ domain
 ```
 
-- El **dominio** no sabe que existen Spring, Kafka ni FHIR. Se prueba con JUnit puro y tests muy rápidos.
-- La **aplicación** orquesta: recibe una petición por un puerto de entrada, usa el dominio y habla con el exterior por puertos de salida.
-- Los **adaptadores** son intercambiables. Cambiar Claude por Ollama, o Kafka por otra cosa, es escribir otro adaptador sin tocar el dominio.
+- The **domain** has no knowledge of Spring, Kafka or FHIR. It is tested with plain JUnit and runs in milliseconds.
+- The **application** layer orchestrates: it receives a request through an inbound port, uses the domain and talks to the outside world through outbound ports.
+- **Adapters** are interchangeable. Replacing Claude with Ollama, or Kafka with another broker, means writing a new adapter without touching the domain.
 
-¿Por qué hexagonal? Ver [ADR-0002](adr/0002-arquitectura-hexagonal.md). Las reglas se comprueban en cada build con ArchUnit ([ADR-0005](adr/0005-spring-boot-4-y-archunit.md)).
+Rationale: [ADR-0002](adr/0002-hexagonal-architecture.md). The rules are enforced on every build with ArchUnit ([ADR-0005](adr/0005-spring-boot-4-and-archunit.md)).
 
-## 4. Dónde encajan FHIR y la IA
+## 4. FHIR and AI
 
-**FHIR R4** es el idioma con el que hablamos con el resto del ecosistema sanitario. Lo tratamos como un formato externo: un adaptador traduce entre `org.hl7.fhir.r4.model.Patient` y nuestro `Patient` de dominio. Así el dominio sigue siendo simple y no depende de una librería enorme.
+**FHIR R4** is the language used to exchange data with the wider healthcare ecosystem. It is treated as an external format: an adapter translates between `org.hl7.fhir.r4.model.Patient` and the domain `Patient`. This keeps the domain small and independent of a large library.
 
-| Concepto del dominio | Recurso FHIR R4 |
+| Domain concept | FHIR R4 resource |
 |---|---|
-| Paciente | `Patient` |
-| Episodio de urgencias | `Encounter` (class = `EMER`) |
-| Prioridad de triaje | `Observation` o `Encounter.priority` |
-| Analíticas | `Observation` (category = `laboratory`) |
-| Diagnósticos previos | `Condition` |
-| Decisión de ingreso | `Encounter.hospitalization` + evento |
+| Patient | `Patient` |
+| Emergency episode | `Encounter` (class = `EMER`) |
+| Triage priority | `Observation` or `Encounter.priority` |
+| Lab results | `Observation` (category = `laboratory`) |
+| Prior diagnoses | `Condition` |
+| Admission decision | `Encounter.hospitalization` + event |
 
-**La IA** es un adaptador de salida más (`port.out.TriageAdvisor`, por ejemplo). Propone; el dominio decide. Si el LLM no responde o devuelve algo incoherente, el servicio sigue funcionando con las reglas deterministas. El proveedor (Claude, Ollama o Bedrock) se elige por configuración gracias a Spring AI.
+**AI** is just another outbound adapter (e.g. `port.out.TriageAdvisor`). It suggests; the domain decides. If the LLM is unavailable or returns an inconsistent answer, the service keeps working with the deterministic rules. The provider (Claude, Ollama or Bedrock) is selected through configuration via Spring AI.
 
-## 5. Cómo se añade un módulo nuevo
+## 5. Adding a new module
 
-Ejemplo: hospitalización (`inpatient`).
+Example: inpatient care (`inpatient`).
 
-1. Crear la carpeta `inpatient/` con su(s) servicio(s) siguiendo la misma estructura hexagonal.
-2. Escuchar los eventos que le interesen (p. ej. `AdmissionDecided`) desde un adaptador `in/messaging`.
-3. Publicar sus propios eventos (p. ej. `PatientDischarged`).
-4. No importar nunca código de `emergency/`. Lo único compartido es `shared-kernel` y los contratos de eventos.
-5. Añadir su ADR y su sección al roadmap.
+1. Create the `inpatient/` directory with its service(s), following the same hexagonal structure.
+2. Consume the relevant events (e.g. `AdmissionDecided`) from an `in/messaging` adapter.
+3. Publish its own events (e.g. `PatientDischarged`).
+4. Never import code from `emergency/`. Only `shared-kernel` and event contracts are shared.
+5. Add an ADR and a roadmap section.
 
-Los tests de ArchUnit fallarán si un módulo importa código de otro.
+ArchUnit tests fail if a module imports code from another module.
 
-## 6. Seguridad
+## 6. Security
 
-Spring Security 7 como *resource server* OAuth2/JWT. Roles orientativos: `ADMISSION_CLERK`, `TRIAGE_NURSE`, `PHYSICIAN`. Se introduce de forma básica en la fase 2 y se amplía después.
+Spring Security 7 as an OAuth2/JWT resource server. Indicative roles: `ADMISSION_CLERK`, `TRIAGE_NURSE`, `PHYSICIAN`. Introduced at a basic level in phase 2 and extended later.
 
-## 7. Despliegue
+## 7. Deployment
 
-En local, `docker-compose` levanta Kafka y un servidor HAPI FHIR R4. En AWS (fase 4) se evaluará ECS Fargate + Amazon MSK + HealthLake o HAPI en contenedor, con su propio ADR.
+Locally, `docker-compose` runs Kafka and a HAPI FHIR R4 server. For AWS (phase 4), ECS Fargate + Amazon MSK + HealthLake or a containerized HAPI server will be evaluated in a dedicated ADR.

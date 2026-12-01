@@ -1,46 +1,45 @@
 # CLAUDE.md
 
-Instrucciones para asistentes de IA (y para humanos) que trabajen en este repositorio.
+Guidelines for AI assistants and contributors working in this repository.
 
-## Qué es este proyecto
+## Project
 
-Una plataforma hospitalaria modular basada en microservicios. El primer módulo es urgencias (`emergency`). Lee primero `docs/architecture.md` y `docs/roadmap.md`.
+A modular hospital platform built on microservices. The first module is the emergency department (`emergency`). Start with `docs/architecture.md` and `docs/roadmap.md`.
 
-## Forma de trabajar
+## Workflow
 
-- **Pasos pequeños.** Un PR resuelve una sola cosa y se puede revisar en pocos minutos.
-- **Explica cada decisión.** Toda decisión de arquitectura, librería o convención se documenta como ADR en `docs/adr/` (ver plantilla `0000-plantilla.md`). El PR enlaza su ADR.
-- **TDD estricto en el dominio.** Rojo → verde → refactor. El test se escribe antes que el código de producción.
-- **No adelantar fases del roadmap.** Si algo pertenece a una fase posterior, se anota en el roadmap y no se implementa.
+- **Small increments.** Each PR addresses a single concern and can be reviewed in a few minutes.
+- **Record decisions.** Every architectural, library or convention decision is recorded as an ADR in `docs/adr/` (see `0000-template.md`). The PR links its ADR.
+- **Strict TDD in the domain.** Red → green → refactor. Tests are written before production code.
+- **Follow the roadmap.** Work belonging to a later phase is noted in the roadmap, not implemented early.
 
-## Reglas de arquitectura (no negociables)
+## Architecture rules (non-negotiable)
 
-- Arquitectura hexagonal en cada microservicio: `domain` → `application` → `adapter`.
-- `domain` es Java puro: **sin** Spring, FHIR, Kafka, Jackson ni anotaciones de framework.
-- `application` define los puertos (`port.in`, `port.out`) y los casos de uso. Solo depende de `domain`.
-- `adapter` implementa los puertos (REST, Kafka, FHIR, IA, persistencia). Es el único sitio donde aparece la tecnología.
-- La IA (Spring AI) es **siempre un adaptador de salida**. Nunca toma decisiones clínicas sola: el dominio valida y tiene la última palabra.
-- FHIR R4 es el formato de intercambio con el exterior, no el modelo de dominio. Se traduce en los adaptadores.
-- Un módulo clínico nuevo (p. ej. `inpatient`) no puede depender del código de otro módulo. Solo comparten `shared-kernel` y eventos publicados en Kafka.
-- Las reglas se verifican con tests de ArchUnit.
+- Hexagonal architecture in every microservice: `domain` → `application` → `adapter`.
+- `domain` is plain Java: **no** Spring, FHIR, Kafka, Jackson or framework annotations.
+- `application` defines ports (`port.in`, `port.out`) and use cases. It depends only on `domain`.
+- `adapter` implements ports (REST, Kafka, FHIR, AI, persistence). It is the only place where technology appears.
+- AI (Spring AI) is **always an outbound adapter**. It never makes clinical decisions on its own: the domain validates and has the final say.
+- FHIR R4 is the external exchange format, not the domain model. Translation happens in adapters.
+- A clinical module (e.g. `inpatient`) must not depend on another module's code. Modules share only `shared-kernel` and events published to Kafka.
+- These rules are enforced with ArchUnit tests.
 
-## Convenciones
+## Conventions
 
-- Código, nombres de clases, paquetes, commits y API: **inglés**.
-- Documentación y ADR: **español**.
-- Ni el repositorio ni las descripciones de PR llevan tono de tutorial: nada de secciones tipo "qué aprenderás" o "qué estudiar". Formato profesional estándar.
-- Paquete raíz: `com.hospitalcare.<modulo>.<servicio>`.
-- Commits con [Conventional Commits](https://www.conventionalcommits.org/es/) (`feat:`, `test:`, `docs:`, `refactor:`, `chore:`).
-- Datos de pacientes siempre ficticios.
+- **English everywhere in the repository:** code, comments, Javadoc, documentation, ADRs, commit messages and PR descriptions.
+- Professional tone in all repository content.
+- Root package: `com.hospitalcare.<module>.<service>`.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `test:`, `docs:`, `refactor:`, `chore:`).
+- Patient data is always synthetic.
 
-## Comandos
+## Commands
 
-Requisitos: Java 21. Maven no hace falta, se usa el wrapper.
+Requirements: Java 21. Maven is not required; use the wrapper.
 
 ```bash
-./mvnw verify                                   # compila y pasa todos los tests (incluidas las reglas ArchUnit)
-./mvnw -pl emergency/arrival-service -am verify  # solo un servicio y lo que necesita
+./mvnw verify                                    # build and run all tests, including ArchUnit rules
+./mvnw -pl emergency/arrival-service -am verify  # a single service and its dependencies
 ./mvnw -pl emergency/arrival-service spring-boot:run
 ```
 
-Cada servicio nuevo incluye su propio `HexagonalArchitectureTest` con el paquete base ajustado.
+Every new service ships its own `HexagonalArchitectureTest` with the base package adjusted.
