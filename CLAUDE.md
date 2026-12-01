@@ -34,4 +34,12 @@ Una plataforma hospitalaria modular que se construye **como tutorial**. El prime
 
 ## Comandos
 
-> Se completarán cuando exista el esqueleto Maven (paso 1, PR 2).
+Requisitos: Java 21. Maven no hace falta, se usa el wrapper.
+
+```bash
+./mvnw verify                                   # compila y pasa todos los tests (incluidas las reglas ArchUnit)
+./mvnw -pl emergency/arrival-service -am verify  # solo un servicio y lo que necesita
+./mvnw -pl emergency/arrival-service spring-boot:run
+```
+
+Al crear un servicio nuevo, copia su `HexagonalArchitectureTest` y ajusta el paquete base.

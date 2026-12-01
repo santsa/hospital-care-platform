@@ -8,8 +8,8 @@ Leyenda: ✅ hecho · 🚧 en curso · ⏳ pendiente
 
 | PR | Contenido | Estado |
 |---|---|---|
-| 1 | README, `CLAUDE.md`, `architecture.md`, este roadmap, ADR 0001-0004 | 🚧 |
-| 2 | Esqueleto Maven multimódulo (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, primer test de ArchUnit | ⏳ |
+| 1 | README, `CLAUDE.md`, `architecture.md`, este roadmap, ADR 0001-0004 | ✅ |
+| 2 | Esqueleto Maven multimódulo (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, reglas de ArchUnit, ADR 0005 | 🚧 |
 | 3 | `docker-compose` con Kafka (modo KRaft) y HAPI FHIR R4 para desarrollo local | ⏳ |
 
 **Qué aprenderás:** qué es un ADR, cómo se organiza un monorepo con varios bounded contexts, cómo se hacen cumplir las reglas de arquitectura con tests.

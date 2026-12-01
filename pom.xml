@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        POM padre de toda la plataforma (ver ADR-0003).
+        Hereda de spring-boot-starter-parent para obtener versiones de dependencias
+        y configuración de plugins coherentes en todos los módulos.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.hospitalcare</groupId>
+    <artifactId>hospital-care-platform</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Hospital Care Platform</name>
+    <description>Plataforma hospitalaria modular. Guía de estudio.</description>
+
+    <!-- Cada módulo clínico es una carpeta. Añadir uno nuevo = una línea aquí. -->
+    <modules>
+        <module>shared-kernel</module>
+        <module>emergency</module>
+    </modules>
+
+    <properties>
+        <java.version>21</java.version>
+        <archunit.version>1.5.1</archunit.version>
+    </properties>
+
+    <!-- Versiones centralizadas que no gestiona Spring Boot. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.hospitalcare</groupId>
+                <artifactId>shared-kernel</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit-junit5</artifactId>
+                <version>${archunit.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

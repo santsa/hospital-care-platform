@@ -8,11 +8,12 @@ La plataforma se divide en **módulos clínicos** (bounded contexts en terminolo
 
 ```
 hospital-care-platform/
+├── pom.xml                   POM padre (Spring Boot 4.2, versiones comunes)
 ├── shared-kernel/            Tipos mínimos compartidos por todos los módulos
 ├── emergency/                Módulo de urgencias (el primero)
 │   ├── arrival-service/      Llegada y registro del paciente
-│   ├── triage-service/       Triaje Manchester (con apoyo de IA)
-│   └── consultation-service/ Consulta, pruebas previas y decisión de ingreso
+│   ├── (triage-service/)     Paso 3: triaje Manchester (con apoyo de IA)
+│   └── (consultation-service/) Paso 4: consulta, pruebas previas y decisión de ingreso
 ├── (inpatient/)              Futuro: hospitalización
 ├── (obstetrics/)             Futuro: obstetricia
 ├── (primary-care/)           Futuro: atención primaria
@@ -86,7 +87,7 @@ adapter ──▶ application ──▶ domain
 - La **aplicación** orquesta: recibe una petición por un puerto de entrada, usa el dominio y habla con el exterior por puertos de salida.
 - Los **adaptadores** son intercambiables. Cambiar Claude por Ollama, o Kafka por otra cosa, es escribir otro adaptador sin tocar el dominio.
 
-¿Por qué hexagonal? Ver [ADR-0002](adr/0002-arquitectura-hexagonal.md).
+¿Por qué hexagonal? Ver [ADR-0002](adr/0002-arquitectura-hexagonal.md). Las reglas se comprueban en cada build con ArchUnit ([ADR-0005](adr/0005-spring-boot-4-y-archunit.md)).
 
 ## 4. Dónde encajan FHIR y la IA
 

@@ -36,4 +36,8 @@ Cada avance llega en un **pull request pequeño** y cada decisión importante qu
 
 🚧 Paso 1: cimientos y documentación. Consulta el [roadmap](docs/roadmap.md).
 
+```bash
+./mvnw verify   # requiere Java 21
+```
+
 > Proyecto educativo. Los datos clínicos son ficticios y el sistema no está pensado para uso asistencial real.
