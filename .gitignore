@@ -1,0 +1,27 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Secretos y configuración local
+.env
+*.local.yml
+*.local.yaml
+application-local.*
+
+# Terraform / AWS
+.terraform/
+*.tfstate
+*.tfstate.*
