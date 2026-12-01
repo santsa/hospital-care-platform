@@ -1,36 +1,36 @@
 # hospital-care-platform
 
-Plataforma hospitalaria modular basada en microservicios, arquitectura hexagonal e interoperabilidad HL7 FHIR R4.
+Modular hospital platform built on microservices, hexagonal architecture and HL7 FHIR R4.
 
-El primer módulo simula el **circuito de urgencias hospitalarias**:
+The first module models the **hospital emergency department workflow**:
 
 ```
-Llegada del paciente → Triaje Manchester → Consulta (analíticas y diagnósticos previos) → Decisión de ingreso o alta
+Patient arrival → Manchester triage → Consultation (lab results and prior diagnoses) → Admission or discharge decision
 ```
 
-La plataforma está pensada para crecer con nuevos módulos (hospitalización, obstetricia, atención primaria…) sin tocar los existentes.
+The platform is designed to grow with new clinical modules (inpatient care, obstetrics, primary care…) without changing existing ones.
 
-## Stack
+## Tech stack
 
-| Área | Tecnología |
+| Area | Technology |
 |---|---|
-| Lenguaje | Java 21 |
+| Language | Java 21 |
 | Framework | Spring Boot 4, Spring Security 7 |
-| IA | Spring AI 2.0 con proveedor configurable (Claude, Ollama, Amazon Bedrock) |
-| Interoperabilidad clínica | HL7 FHIR R4 (HAPI FHIR) |
-| Mensajería | Apache Kafka |
-| Arquitectura | Hexagonal (puertos y adaptadores), un microservicio por paso del circuito |
-| Metodología | TDD |
-| Despliegue | AWS |
+| AI | Spring AI 2.0 with a configurable provider (Claude, Ollama, Amazon Bedrock) |
+| Clinical interoperability | HL7 FHIR R4 (HAPI FHIR) |
+| Messaging | Apache Kafka |
+| Architecture | Hexagonal (ports and adapters), one microservice per workflow stage |
+| Methodology | TDD |
+| Deployment | AWS |
 
-## Documentación
+## Documentation
 
-- [Arquitectura](docs/architecture.md)
+- [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
 - [Architecture Decision Records](docs/adr/)
 
-## Estado
+## Status
 
-En desarrollo. Ver [roadmap](docs/roadmap.md).
+Under active development. See the [roadmap](docs/roadmap.md).
 
-> Los datos clínicos son ficticios. El sistema no está certificado para uso asistencial.
+> All clinical data is synthetic. This system is not certified for clinical use.
