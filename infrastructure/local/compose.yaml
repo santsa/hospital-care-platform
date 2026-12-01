@@ -1,0 +1,73 @@
+# Local development infrastructure (see ADR-0006).
+#
+#   docker compose -f infrastructure/local/compose.yaml up -d
+#
+# Services exposed on the host:
+#   Kafka broker  localhost:9092
+#   HAPI FHIR R4  http://localhost:8090/fhir
+#   Kafka UI      http://localhost:8091
+
+name: hospital-care-platform
+
+services:
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: hcp-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      # Single-node KRaft cluster: the same node acts as broker and controller.
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # HOST is used by services running on the developer machine,
+      # INTERNAL by containers on the compose network.
+      KAFKA_LISTENERS: HOST://:9092,INTERNAL://:19092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:9092,INTERNAL://kafka:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      # Topics are created explicitly by the services, never implicitly.
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 15s
+
+  fhir:
+    image: hapiproject/hapi:v8.12.0-2
+    container_name: hcp-fhir
+    ports:
+      - "8090:8080"
+    environment:
+      hapi.fhir.fhir_version: R4
+      hapi.fhir.server_address: http://localhost:8090/fhir
+      # Synthetic data only: allow clients to assign resource ids and delete freely.
+      hapi.fhir.client_id_strategy: ANY
+      hapi.fhir.allow_multiple_delete: "true"
+      hapi.fhir.cors.allowed_origin: "*"
+    # No healthcheck: the image is distroless (no shell or curl).
+    # Readiness: GET http://localhost:8090/fhir/metadata returns 200.
+
+  kafka-ui:
+    image: kafbat/kafka-ui:v1.5.0
+    container_name: hcp-kafka-ui
+    ports:
+      - "8091:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:19092
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+volumes:
+  kafka-data:

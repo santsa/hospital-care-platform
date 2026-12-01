@@ -37,6 +37,20 @@ Requirements: Java 21.
 ./mvnw verify
 ```
 
+## Local environment
+
+Requirements: Docker with Compose v2.
+
+```bash
+docker compose -f infrastructure/local/compose.yaml up -d
+```
+
+| Service | Endpoint |
+|---|---|
+| Kafka | `localhost:9092` |
+| HAPI FHIR R4 | http://localhost:8090/fhir |
+| Kafka UI | http://localhost:8091 |
+
 ## Status
 
 Under active development. See the [roadmap](docs/roadmap.md).
