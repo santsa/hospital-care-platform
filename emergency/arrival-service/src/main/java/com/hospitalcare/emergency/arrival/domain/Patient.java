@@ -2,7 +2,6 @@ package com.hospitalcare.emergency.arrival.domain;
 
 import java.time.Clock;
 import java.time.LocalDate;
-import java.util.Objects;
 
 /**
  * A person registered at the emergency department.
@@ -65,18 +64,15 @@ public final class Patient {
         return birthDate;
     }
 
+    /** Patients are entities: two instances are the same patient when their medical record numbers match. */
     @Override
     public boolean equals(Object other) {
-        return other instanceof Patient that
-                && medicalRecordNumber.equals(that.medicalRecordNumber)
-                && givenName.equals(that.givenName)
-                && familyName.equals(that.familyName)
-                && birthDate.equals(that.birthDate);
+        return other instanceof Patient that && medicalRecordNumber.equals(that.medicalRecordNumber);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(medicalRecordNumber, givenName, familyName, birthDate);
+        return medicalRecordNumber.hashCode();
     }
 
     @Override
