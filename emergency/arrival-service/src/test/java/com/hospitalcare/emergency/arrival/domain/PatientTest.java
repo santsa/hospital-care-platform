@@ -93,4 +93,13 @@ class PatientTest {
 
         assertThat(second).isNotEqualTo(first);
     }
+
+    @Test
+    void string_representation_exposes_only_the_medical_record_number() {
+        Patient patient = Patient.register("MRN-000123", "Jane", "Doe", BIRTH_DATE, CLOCK);
+
+        assertThat(patient.toString())
+                .isEqualTo("Patient[medicalRecordNumber=MRN-000123]")
+                .doesNotContain("Jane", "Doe", BIRTH_DATE.toString());
+    }
 }
