@@ -40,4 +40,13 @@ class PatientTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Given name is required");
     }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "\t"})
+    void rejects_patient_without_family_name(String familyName) {
+        assertThatThrownBy(() -> new Patient("MRN-000123", "Jane", familyName, BIRTH_DATE))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Family name is required");
+    }
 }
