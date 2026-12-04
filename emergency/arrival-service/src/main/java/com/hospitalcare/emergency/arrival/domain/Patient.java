@@ -1,5 +1,6 @@
 package com.hospitalcare.emergency.arrival.domain;
 
+import java.time.Clock;
 import java.time.LocalDate;
 
 /**
@@ -19,6 +20,20 @@ public record Patient(String medicalRecordNumber, String givenName, String famil
         if (birthDate == null) {
             throw new IllegalArgumentException("Birth date is required");
         }
+    }
+
+    /**
+     * Registers a patient whose birth date is validated against the current date of the given clock.
+     *
+     * @throws IllegalArgumentException if any field is missing or the birth date is in the future
+     */
+    public static Patient register(
+            String medicalRecordNumber, String givenName, String familyName, LocalDate birthDate, Clock clock) {
+        Patient patient = new Patient(medicalRecordNumber, givenName, familyName, birthDate);
+        if (birthDate.isAfter(LocalDate.now(clock))) {
+            throw new IllegalArgumentException("Birth date cannot be in the future");
+        }
+        return patient;
     }
 
     private static void requireText(String value, String fieldName) {
