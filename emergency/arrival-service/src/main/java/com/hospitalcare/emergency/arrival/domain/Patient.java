@@ -16,6 +16,9 @@ public record Patient(String medicalRecordNumber, String givenName, String famil
         requireText(medicalRecordNumber, "Medical record number");
         requireText(givenName, "Given name");
         requireText(familyName, "Family name");
+        if (birthDate == null) {
+            throw new IllegalArgumentException("Birth date is required");
+        }
     }
 
     private static void requireText(String value, String fieldName) {
