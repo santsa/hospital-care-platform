@@ -75,10 +75,10 @@ public final class Patient {
         return medicalRecordNumber.hashCode();
     }
 
+    /** Exposes only the medical record number so that personal data does not leak into logs. */
     @Override
     public String toString() {
-        return "Patient[medicalRecordNumber=" + medicalRecordNumber + ", givenName=" + givenName
-                + ", familyName=" + familyName + ", birthDate=" + birthDate + "]";
+        return "Patient[medicalRecordNumber=" + medicalRecordNumber + "]";
     }
 
     private static void requireText(String value, String fieldName) {
