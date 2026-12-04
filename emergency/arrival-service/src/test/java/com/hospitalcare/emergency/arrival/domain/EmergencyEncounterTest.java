@@ -1,12 +1,16 @@
 package com.hospitalcare.emergency.arrival.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class EmergencyEncounterTest {
 
@@ -22,5 +26,21 @@ class EmergencyEncounterTest {
         assertThat(encounter.patient()).isEqualTo(PATIENT);
         assertThat(encounter.chiefComplaint()).isEqualTo("Chest pain");
         assertThat(encounter.arrivedAt()).isEqualTo(NOW);
+    }
+
+    @Test
+    void rejects_encounter_without_patient() {
+        assertThatThrownBy(() -> EmergencyEncounter.open(null, "Chest pain", CLOCK))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Patient is required");
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "\t"})
+    void rejects_encounter_without_chief_complaint(String chiefComplaint) {
+        assertThatThrownBy(() -> EmergencyEncounter.open(PATIENT, chiefComplaint, CLOCK))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Chief complaint is required");
     }
 }
