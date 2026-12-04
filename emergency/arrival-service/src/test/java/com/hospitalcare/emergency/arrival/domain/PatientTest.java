@@ -49,4 +49,11 @@ class PatientTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Family name is required");
     }
+
+    @Test
+    void rejects_patient_without_birth_date() {
+        assertThatThrownBy(() -> new Patient("MRN-000123", "Jane", "Doe", null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Birth date is required");
+    }
 }
