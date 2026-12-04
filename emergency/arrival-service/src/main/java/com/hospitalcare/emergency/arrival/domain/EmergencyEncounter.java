@@ -1,5 +1,8 @@
 package com.hospitalcare.emergency.arrival.domain;
 
+import static com.hospitalcare.emergency.arrival.domain.DomainPreconditions.requirePresent;
+import static com.hospitalcare.emergency.arrival.domain.DomainPreconditions.requireText;
+
 import java.time.Clock;
 import java.time.Instant;
 
@@ -30,12 +33,8 @@ public final class EmergencyEncounter {
      * @throws IllegalArgumentException if the patient or the chief complaint is missing
      */
     public static EmergencyEncounter open(Patient patient, String chiefComplaint, Clock clock) {
-        if (patient == null) {
-            throw new IllegalArgumentException("Patient is required");
-        }
-        if (chiefComplaint == null || chiefComplaint.isBlank()) {
-            throw new IllegalArgumentException("Chief complaint is required");
-        }
+        requirePresent(patient, "Patient");
+        requireText(chiefComplaint, "Chief complaint");
         return new EmergencyEncounter(patient, chiefComplaint, clock.instant());
     }
 
