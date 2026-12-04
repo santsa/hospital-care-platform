@@ -43,4 +43,22 @@ class EmergencyEncounterTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Chief complaint is required");
     }
+
+    @Test
+    void each_opened_encounter_has_its_own_identifier() {
+        EmergencyEncounter first = EmergencyEncounter.open(PATIENT, "Chest pain", CLOCK);
+        EmergencyEncounter second = EmergencyEncounter.open(PATIENT, "Chest pain", CLOCK);
+
+        assertThat(first.id()).isNotNull();
+        assertThat(second.id()).isNotEqualTo(first.id());
+    }
+
+    @Test
+    void string_representation_exposes_only_the_encounter_identifier() {
+        EmergencyEncounter encounter = EmergencyEncounter.open(PATIENT, "Chest pain", CLOCK);
+
+        assertThat(encounter.toString())
+                .isEqualTo("EmergencyEncounter[id=" + encounter.id().value() + "]")
+                .doesNotContain("Chest pain", "MRN-000123");
+    }
 }
