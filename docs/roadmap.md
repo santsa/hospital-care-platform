@@ -14,7 +14,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 
 ## Phase 2: Emergency arrival (`arrival-service`) with TDD 🚧
 
-1. Test-driven domain: `Patient`, `EmergencyEncounter`, invariants.
+1. Test-driven domain: `Patient`, `EmergencyEncounter`, invariants. ✅
 2. Inbound port `RegisterArrivalUseCase` and application service.
 3. REST adapter `POST /arrivals`.
 4. FHIR adapter: `Patient` and `Encounter` on HAPI FHIR.

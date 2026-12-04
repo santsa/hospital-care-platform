@@ -1,5 +1,8 @@
 package com.hospitalcare.emergency.arrival.domain;
 
+import static com.hospitalcare.emergency.arrival.domain.DomainPreconditions.requirePresent;
+import static com.hospitalcare.emergency.arrival.domain.DomainPreconditions.requireText;
+
 import java.time.Clock;
 import java.time.LocalDate;
 
@@ -39,9 +42,7 @@ public final class Patient {
         requireText(medicalRecordNumber, "Medical record number");
         requireText(givenName, "Given name");
         requireText(familyName, "Family name");
-        if (birthDate == null) {
-            throw new IllegalArgumentException("Birth date is required");
-        }
+        requirePresent(birthDate, "Birth date");
         if (birthDate.isAfter(LocalDate.now(clock))) {
             throw new IllegalArgumentException("Birth date cannot be in the future");
         }
@@ -79,11 +80,5 @@ public final class Patient {
     @Override
     public String toString() {
         return "Patient[medicalRecordNumber=" + medicalRecordNumber + "]";
-    }
-
-    private static void requireText(String value, String fieldName) {
-        if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(fieldName + " is required");
-        }
     }
 }
