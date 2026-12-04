@@ -13,11 +13,13 @@ import java.time.LocalDate;
 public record Patient(String medicalRecordNumber, String givenName, String familyName, LocalDate birthDate) {
 
     public Patient {
-        if (medicalRecordNumber == null || medicalRecordNumber.isBlank()) {
-            throw new IllegalArgumentException("Medical record number is required");
-        }
-        if (givenName == null || givenName.isBlank()) {
-            throw new IllegalArgumentException("Given name is required");
+        requireText(medicalRecordNumber, "Medical record number");
+        requireText(givenName, "Given name");
+    }
+
+    private static void requireText(String value, String fieldName) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(fieldName + " is required");
         }
     }
 }
