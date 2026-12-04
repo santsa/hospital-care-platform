@@ -13,11 +13,13 @@ import java.time.Instant;
  */
 public final class EmergencyEncounter {
 
+    private final EncounterId id;
     private final Patient patient;
     private final String chiefComplaint;
     private final Instant arrivedAt;
 
-    private EmergencyEncounter(Patient patient, String chiefComplaint, Instant arrivedAt) {
+    private EmergencyEncounter(EncounterId id, Patient patient, String chiefComplaint, Instant arrivedAt) {
+        this.id = id;
         this.patient = patient;
         this.chiefComplaint = chiefComplaint;
         this.arrivedAt = arrivedAt;
@@ -35,7 +37,11 @@ public final class EmergencyEncounter {
     public static EmergencyEncounter open(Patient patient, String chiefComplaint, Clock clock) {
         requirePresent(patient, "Patient");
         requireText(chiefComplaint, "Chief complaint");
-        return new EmergencyEncounter(patient, chiefComplaint, clock.instant());
+        return new EmergencyEncounter(EncounterId.generate(), patient, chiefComplaint, clock.instant());
+    }
+
+    public EncounterId id() {
+        return id;
     }
 
     public Patient patient() {
@@ -48,5 +54,11 @@ public final class EmergencyEncounter {
 
     public Instant arrivedAt() {
         return arrivedAt;
+    }
+
+    /** Exposes only the encounter identifier so that clinical data does not leak into logs. */
+    @Override
+    public String toString() {
+        return "EmergencyEncounter[id=" + id.value() + "]";
     }
 }
