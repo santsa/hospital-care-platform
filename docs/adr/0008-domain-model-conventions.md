@@ -1,6 +1,6 @@
 # ADR-0008: Domain model conventions for entities and invariants
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-04
 
 ## Context
