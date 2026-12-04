@@ -70,4 +70,11 @@ class PatientTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Birth date cannot be in the future");
     }
+
+    @Test
+    void registers_newborn_patient_born_today() {
+        Patient patient = Patient.register("MRN-000124", "Baby", "Doe", TODAY, CLOCK);
+
+        assertThat(patient.birthDate()).isEqualTo(TODAY);
+    }
 }
