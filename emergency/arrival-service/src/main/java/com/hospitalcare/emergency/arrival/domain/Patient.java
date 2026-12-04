@@ -11,4 +11,10 @@ import java.time.LocalDate;
  * @param birthDate           date of birth
  */
 public record Patient(String medicalRecordNumber, String givenName, String familyName, LocalDate birthDate) {
+
+    public Patient {
+        if (medicalRecordNumber == null || medicalRecordNumber.isBlank()) {
+            throw new IllegalArgumentException("Medical record number is required");
+        }
+    }
 }
