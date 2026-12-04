@@ -19,6 +19,7 @@ Every microservice is organized in three layers. Dependencies always point inwar
 - `port.in`: one interface per use case (e.g. `RegisterArrivalUseCase`).
 - `port.out`: interfaces for what the service needs from outside (persistence, messaging, AI advice).
 - `service`: implements `port.in` by orchestrating the domain and `port.out`. Depends only on `domain`.
+- Plain Java, like the domain: no Spring annotations. Services are exposed as beans from the `config` package (ADR-0009).
 
 ## adapter
 
@@ -26,6 +27,10 @@ Every microservice is organized in three layers. Dependencies always point inwar
 - `adapter.out`: FHIR clients, Kafka producers and Spring AI clients implementing `port.out`.
 - FHIR R4 resources are translated to and from domain objects here. FHIR types never leave the adapter.
 - AI is always an outbound adapter. It suggests; the domain validates and decides, and the service must keep working with deterministic rules when the AI is unavailable.
+
+## config
+
+- `@Configuration` classes that create application services and shared beans (e.g. `Clock`). The only package allowed to depend on every layer.
 
 ## Modules
 
