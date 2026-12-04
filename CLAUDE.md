@@ -9,28 +9,22 @@ A modular hospital platform built on microservices. The first module is the emer
 ## Workflow
 
 - **Small increments.** Each PR addresses a single concern and can be reviewed in a few minutes.
-- **Record decisions.** Every architectural, library or convention decision is recorded as an ADR in `docs/adr/` (see `0000-template.md`). The PR links its ADR.
+- **Record decisions.** Every architectural, library or convention decision is recorded as an ADR in `docs/adr/`. The PR links its ADR.
 - **Strict TDD in the domain.** Red → green → refactor. Tests are written before production code.
 - **Follow the roadmap.** Work belonging to a later phase is noted in the roadmap, not implemented early.
 
-## Architecture rules (non-negotiable)
+## Rules and skills
 
-- Hexagonal architecture in every microservice: `domain` → `application` → `adapter`.
-- `domain` is plain Java: **no** Spring, FHIR, Kafka, Jackson or framework annotations.
-- `application` defines ports (`port.in`, `port.out`) and use cases. It depends only on `domain`.
-- `adapter` implements ports (REST, Kafka, FHIR, AI, persistence). It is the only place where technology appears.
-- AI (Spring AI) is **always an outbound adapter**. It never makes clinical decisions on its own: the domain validates and has the final say.
-- FHIR R4 is the external exchange format, not the domain model. Translation happens in adapters.
-- A clinical module (e.g. `inpatient`) must not depend on another module's code. Modules share only `shared-kernel` and events published to Kafka.
-- These rules are enforced with ArchUnit tests.
+Detailed guidelines live in `.claude/rules/` (see ADR-0007):
 
-## Conventions
+- `hexagonal-architecture.md`: layers, ports, adapters, FHIR and AI placement, module isolation.
+- `testing-tdd.md`: TDD cycle, test types per layer, test naming.
+- `conventions.md`: language, naming, commits, pull requests, data.
 
-- **English everywhere in the repository:** code, comments, Javadoc, documentation, ADRs, commit messages and PR descriptions.
-- Professional tone in all repository content.
-- Root package: `com.hospitalcare.<module>.<service>`.
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `test:`, `docs:`, `refactor:`, `chore:`).
-- Patient data is always synthetic.
+Recurring tasks live in `.claude/skills/`:
+
+- `new-adr`: record a decision as a new ADR.
+- `new-clinical-module`: scaffold a clinical module or a service with the hexagonal layout.
 
 ## Commands
 
