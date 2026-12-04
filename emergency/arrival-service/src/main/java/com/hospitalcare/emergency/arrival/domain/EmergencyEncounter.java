@@ -27,8 +27,15 @@ public final class EmergencyEncounter {
      * @param chiefComplaint reason for the visit as reported on arrival
      * @param clock          source of the arrival time
      * @return the opened encounter
+     * @throws IllegalArgumentException if the patient or the chief complaint is missing
      */
     public static EmergencyEncounter open(Patient patient, String chiefComplaint, Clock clock) {
+        if (patient == null) {
+            throw new IllegalArgumentException("Patient is required");
+        }
+        if (chiefComplaint == null || chiefComplaint.isBlank()) {
+            throw new IllegalArgumentException("Chief complaint is required");
+        }
         return new EmergencyEncounter(patient, chiefComplaint, clock.instant());
     }
 
