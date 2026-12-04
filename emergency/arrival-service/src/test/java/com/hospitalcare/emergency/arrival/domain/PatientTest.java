@@ -77,4 +77,20 @@ class PatientTest {
 
         assertThat(patient.birthDate()).isEqualTo(TODAY);
     }
+
+    @Test
+    void patients_with_the_same_medical_record_number_are_the_same_patient() {
+        Patient registered = Patient.register("MRN-000123", "Jane", "Doe", BIRTH_DATE, CLOCK);
+        Patient corrected = Patient.register("MRN-000123", "Janet", "Doe", BIRTH_DATE, CLOCK);
+
+        assertThat(corrected).isEqualTo(registered).hasSameHashCodeAs(registered);
+    }
+
+    @Test
+    void patients_with_different_medical_record_numbers_are_different_patients() {
+        Patient first = Patient.register("MRN-000123", "Jane", "Doe", BIRTH_DATE, CLOCK);
+        Patient second = Patient.register("MRN-000999", "Jane", "Doe", BIRTH_DATE, CLOCK);
+
+        assertThat(second).isNotEqualTo(first);
+    }
 }
