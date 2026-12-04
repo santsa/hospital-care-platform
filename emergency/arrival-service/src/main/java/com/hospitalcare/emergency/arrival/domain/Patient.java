@@ -15,6 +15,7 @@ public record Patient(String medicalRecordNumber, String givenName, String famil
     public Patient {
         requireText(medicalRecordNumber, "Medical record number");
         requireText(givenName, "Given name");
+        requireText(familyName, "Family name");
     }
 
     private static void requireText(String value, String fieldName) {
