@@ -12,7 +12,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 | 2 | Maven multi-module skeleton (`shared-kernel` + `emergency/arrival-service`), Maven Wrapper, ArchUnit rules, ADR 0005 | ✅ |
 | 3 | Docker Compose with Kafka (KRaft), HAPI FHIR R4 and Kafka UI for local development, ADR 0006 | 🚧 |
 
-## Phase 2: Emergency arrival (`arrival-service`) with TDD ⏳
+## Phase 2: Emergency arrival (`arrival-service`) with TDD 🚧
 
 1. Test-driven domain: `Patient`, `EmergencyEncounter`, invariants.
 2. Inbound port `RegisterArrivalUseCase` and application service.
