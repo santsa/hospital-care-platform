@@ -16,5 +16,8 @@ public record Patient(String medicalRecordNumber, String givenName, String famil
         if (medicalRecordNumber == null || medicalRecordNumber.isBlank()) {
             throw new IllegalArgumentException("Medical record number is required");
         }
+        if (givenName == null || givenName.isBlank()) {
+            throw new IllegalArgumentException("Given name is required");
+        }
     }
 }
