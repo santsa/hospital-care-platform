@@ -6,13 +6,15 @@ import com.hospitalcare.emergency.arrival.domain.EncounterId;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Component;
 
 /**
- * Stores encounters in memory. Used until the FHIR adapter is available (roadmap phase 2, item 4).
+ * Stores encounters in memory when no FHIR server is configured ({@code hospitalcare.fhir.base-url} is empty).
  * Data is lost when the service stops.
  */
 @Component
+@ConditionalOnExpression("'${hospitalcare.fhir.base-url:}'.isEmpty()")
 public class InMemoryEncounterAdapter implements EncounterRepository {
 
     private final Map<EncounterId, EmergencyEncounter> encounters = new ConcurrentHashMap<>();
