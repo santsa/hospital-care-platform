@@ -1,8 +1,10 @@
 package com.hospitalcare.emergency.arrival.adapter.in.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 import com.hospitalcare.emergency.arrival.application.port.in.RegisterArrivalCommand;
 import com.hospitalcare.emergency.arrival.application.port.in.RegisterArrivalUseCase;
@@ -52,5 +54,43 @@ class ArrivalControllerTest {
                 .hasHeader("Location", "http://localhost/arrivals/" + ENCOUNTER_ID.value())
                 .bodyJson().extractingPath("$.encounterId").isEqualTo(ENCOUNTER_ID.value().toString());
         verify(registerArrival).registerArrival(command);
+    }
+
+    @Test
+    void rejects_arrival_that_violates_a_domain_rule_with_bad_request() {
+        given(registerArrival.registerArrival(any()))
+                .willThrow(new IllegalArgumentException("Chief complaint is required"));
+
+        var response = mvc.post().uri("/arrivals")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                          "medicalRecordNumber": "MRN-000123",
+                          "givenName": "Jane",
+                          "familyName": "Doe",
+                          "birthDate": "1980-05-17",
+                          "chiefComplaint": " "
+                        }
+                        """);
+
+        assertThat(response)
+                .hasStatus(HttpStatus.BAD_REQUEST)
+                .hasContentType(MediaType.APPLICATION_PROBLEM_JSON);
+        assertThat(response).bodyJson().extractingPath("$.title").isEqualTo("Invalid arrival data");
+        assertThat(response).bodyJson().extractingPath("$.detail").isEqualTo("Chief complaint is required");
+    }
+
+    @Test
+    void rejects_malformed_request_body_with_bad_request() {
+        var response = mvc.post().uri("/arrivals")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        { "birthDate": "not-a-date" }
+                        """);
+
+        assertThat(response)
+                .hasStatus(HttpStatus.BAD_REQUEST)
+                .hasContentType(MediaType.APPLICATION_PROBLEM_JSON);
+        verifyNoInteractions(registerArrival);
     }
 }
