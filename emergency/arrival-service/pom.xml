@@ -19,15 +19,20 @@
             <groupId>com.hospitalcare</groupId>
             <artifactId>shared-kernel</artifactId>
         </dependency>
-        <!-- Minimal runtime. REST, Kafka, FHIR and Security are added in phase 2. -->
+        <!-- Kafka, FHIR and Security are added in later items of phase 2. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

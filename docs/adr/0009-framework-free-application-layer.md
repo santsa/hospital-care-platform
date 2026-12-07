@@ -1,6 +1,6 @@
 # ADR-0009: Framework-free application layer wired through configuration classes
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-04
 
 ## Context
