@@ -16,7 +16,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 
 1. Test-driven domain: `Patient`, `EmergencyEncounter`, invariants. ✅
 2. Inbound port `RegisterArrivalUseCase` and application service. ✅
-3. REST adapter `POST /arrivals`.
+3. REST adapter `POST /arrivals`. ✅
 4. FHIR adapter: `Patient` and `Encounter` on HAPI FHIR.
 5. Kafka adapter: publish `PatientArrived`.
 6. Basic Spring Security (JWT, `ADMISSION_CLERK` role).
