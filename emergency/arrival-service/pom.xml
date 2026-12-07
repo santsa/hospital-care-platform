@@ -19,10 +19,14 @@
             <groupId>com.hospitalcare</groupId>
             <artifactId>shared-kernel</artifactId>
         </dependency>
-        <!-- Kafka, FHIR and Security are added in later items of phase 2. -->
+        <!-- Kafka and Security are added in later items of phase 2. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ca.uhn.hapi.fhir</groupId>
+            <artifactId>hapi-fhir-structures-r4</artifactId>
         </dependency>
 
         <dependency>
