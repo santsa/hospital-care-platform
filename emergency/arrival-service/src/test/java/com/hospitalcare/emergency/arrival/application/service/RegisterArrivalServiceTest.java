@@ -19,7 +19,8 @@ class RegisterArrivalServiceTest {
     private static final Clock CLOCK = Clock.fixed(NOW, ZoneOffset.UTC);
 
     private final InMemoryEncounterRepository encounters = new InMemoryEncounterRepository();
-    private final RegisterArrivalUseCase registerArrival = new RegisterArrivalService(encounters, CLOCK);
+    private final RecordingArrivalEventPublisher events = new RecordingArrivalEventPublisher();
+    private final RegisterArrivalUseCase registerArrival = new RegisterArrivalService(encounters, events, CLOCK);
 
     @Test
     void registers_arrival_and_stores_the_opened_encounter() {
@@ -43,5 +44,21 @@ class RegisterArrivalServiceTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Chief complaint is required");
         assertThat(encounters.all()).isEmpty();
+        assertThat(events.published()).isEmpty();
+    }
+
+    @Test
+    void publishes_patient_arrived_for_the_stored_encounter() {
+        RegisterArrivalCommand command = new RegisterArrivalCommand(
+                "MRN-000123", "Jane", "Doe", LocalDate.of(1980, 5, 17), "Chest pain");
+
+        EncounterId id = registerArrival.registerArrival(command);
+
+        assertThat(events.published()).singleElement().satisfies(event -> {
+            assertThat(event.encounterId()).isEqualTo(id);
+            assertThat(event.medicalRecordNumber()).isEqualTo("MRN-000123");
+            assertThat(event.chiefComplaint()).isEqualTo("Chest pain");
+            assertThat(event.arrivedAt()).isEqualTo(NOW);
+        });
     }
 }
