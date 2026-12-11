@@ -1,6 +1,7 @@
 package com.hospitalcare.emergency.arrival.config;
 
 import com.hospitalcare.emergency.arrival.application.port.in.RegisterArrivalUseCase;
+import com.hospitalcare.emergency.arrival.application.port.out.ArrivalEventPublisher;
 import com.hospitalcare.emergency.arrival.application.port.out.EncounterRepository;
 import com.hospitalcare.emergency.arrival.application.service.RegisterArrivalService;
 import java.time.Clock;
@@ -17,7 +18,8 @@ public class ArrivalServiceConfiguration {
     }
 
     @Bean
-    RegisterArrivalUseCase registerArrivalUseCase(EncounterRepository encounterRepository, Clock clock) {
-        return new RegisterArrivalService(encounterRepository, clock);
+    RegisterArrivalUseCase registerArrivalUseCase(
+            EncounterRepository encounterRepository, ArrivalEventPublisher arrivalEventPublisher, Clock clock) {
+        return new RegisterArrivalService(encounterRepository, arrivalEventPublisher, clock);
     }
 }
