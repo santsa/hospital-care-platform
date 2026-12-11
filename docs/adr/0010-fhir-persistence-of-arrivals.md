@@ -1,6 +1,6 @@
 # ADR-0010: FHIR persistence of arrivals
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-07
 
 ## Context
