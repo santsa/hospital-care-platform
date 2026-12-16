@@ -11,6 +11,7 @@ import java.time.ZoneOffset;
 import java.util.Date;
 import org.hl7.fhir.r4.model.Encounter;
 import org.hl7.fhir.r4.model.Identifier;
+import org.hl7.fhir.r4.model.Organization;
 import org.junit.jupiter.api.Test;
 
 class FhirArrivalMapperTest {
@@ -20,7 +21,21 @@ class FhirArrivalMapperTest {
     private static final Patient PATIENT =
             Patient.register("MRN-000123", "Jane", "Doe", LocalDate.of(1980, 5, 17), CLOCK);
 
-    private final FhirArrivalMapper mapper = new FhirArrivalMapper();
+    private static final HospitalOrganization HOSPITAL =
+            new HospitalOrganization("HOSP-001", "Synthetic General Hospital");
+
+    private final FhirArrivalMapper mapper = new FhirArrivalMapper(HOSPITAL);
+
+    @Test
+    void maps_the_configured_hospital_to_an_active_fhir_organization_identified_by_its_code() {
+        Organization organization = mapper.toFhirOrganization();
+
+        Identifier identifier = organization.getIdentifierFirstRep();
+        assertThat(identifier.getSystem()).isEqualTo(FhirArrivalMapper.ORGANIZATION_SYSTEM);
+        assertThat(identifier.getValue()).isEqualTo("HOSP-001");
+        assertThat(organization.getName()).isEqualTo("Synthetic General Hospital");
+        assertThat(organization.getActive()).isTrue();
+    }
 
     @Test
     void maps_patient_to_fhir_patient_identified_by_medical_record_number() {
@@ -35,10 +50,10 @@ class FhirArrivalMapperTest {
     }
 
     @Test
-    void maps_encounter_to_arrived_emergency_fhir_encounter_for_the_given_patient() {
+    void maps_encounter_to_arrived_emergency_fhir_encounter_for_the_given_patient_and_hospital() {
         EmergencyEncounter encounter = EmergencyEncounter.open(PATIENT, "Chest pain", CLOCK);
 
-        Encounter fhirEncounter = mapper.toFhirEncounter(encounter, "Patient/42");
+        Encounter fhirEncounter = mapper.toFhirEncounter(encounter, "Patient/42", "Organization/7");
 
         assertThat(fhirEncounter.getIdentifierFirstRep().getSystem())
                 .isEqualTo(FhirArrivalMapper.ENCOUNTER_ID_SYSTEM);
@@ -49,6 +64,7 @@ class FhirArrivalMapperTest {
                 .isEqualTo("http://terminology.hl7.org/CodeSystem/v3-ActCode");
         assertThat(fhirEncounter.getClass_().getCode()).isEqualTo("EMER");
         assertThat(fhirEncounter.getSubject().getReference()).isEqualTo("Patient/42");
+        assertThat(fhirEncounter.getServiceProvider().getReference()).isEqualTo("Organization/7");
         assertThat(fhirEncounter.getPeriod().getStart()).isEqualTo(Date.from(NOW));
         assertThat(fhirEncounter.getReasonCodeFirstRep().getText()).isEqualTo("Chest pain");
     }
