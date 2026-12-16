@@ -10,8 +10,8 @@ import org.hl7.fhir.r4.model.Encounter;
 /**
  * Stores emergency encounters on a FHIR R4 server (see ADR-0010).
  *
- * <p>The patient and the encounter are sent in a single transaction. The patient is created only if no patient
- * with the same medical record number exists, and the encounter references it.
+ * <p>The hospital, the patient and the encounter are sent in a single transaction (see ADR-0012). The hospital and
+ * the patient are created only if no resource with the same identifier exists, and the encounter references both.
  */
 public class FhirEncounterAdapter implements EncounterRepository {
 
@@ -25,11 +25,20 @@ public class FhirEncounterAdapter implements EncounterRepository {
 
     @Override
     public void save(EmergencyEncounter encounter) {
+        String organizationUrl = "urn:uuid:" + UUID.randomUUID();
         String patientUrl = "urn:uuid:" + UUID.randomUUID();
         org.hl7.fhir.r4.model.Patient patient = mapper.toFhirPatient(encounter.patient());
-        Encounter fhirEncounter = mapper.toFhirEncounter(encounter, patientUrl);
+        Encounter fhirEncounter = mapper.toFhirEncounter(encounter, patientUrl, organizationUrl);
 
         Bundle transaction = new Bundle().setType(Bundle.BundleType.TRANSACTION);
+        transaction.addEntry()
+                .setFullUrl(organizationUrl)
+                .setResource(mapper.toFhirOrganization())
+                .getRequest()
+                .setMethod(HTTPVerb.POST)
+                .setUrl("Organization")
+                .setIfNoneExist("identifier=" + FhirArrivalMapper.ORGANIZATION_SYSTEM
+                        + "|" + mapper.hospital().identifier());
         transaction.addEntry()
                 .setFullUrl(patientUrl)
                 .setResource(patient)
