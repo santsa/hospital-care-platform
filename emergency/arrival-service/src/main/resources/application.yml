@@ -1,3 +1,9 @@
 spring:
   application:
     name: emergency-arrival-service
+hospitalcare:
+  fhir:
+    # Synthetic hospital used as Encounter.serviceProvider; each deployment sets its own.
+    organization:
+      identifier: HOSP-001
+      name: Synthetic General Hospital
