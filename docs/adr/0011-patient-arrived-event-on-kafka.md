@@ -1,6 +1,6 @@
 # ADR-0011: PatientArrived event on Kafka
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-11
 
 ## Context
