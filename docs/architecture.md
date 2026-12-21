@@ -122,4 +122,4 @@ Spring Security 7 as an OAuth2/JWT resource server. Indicative roles: `ADMISSION
 
 ## 7. Deployment
 
-Locally, Docker Compose (`infrastructure/local/compose.yaml`) runs Kafka in KRaft mode, a HAPI FHIR R4 server and Kafka UI ([ADR-0006](adr/0006-local-development-infrastructure.md)). For AWS (phase 4), ECS Fargate + Amazon MSK + HealthLake or a containerized HAPI server will be evaluated in a dedicated ADR.
+Locally, Docker Compose (`infrastructure/local/compose.yaml`) runs Kafka in KRaft mode, a HAPI FHIR R4 server, Kafka UI ([ADR-0006](adr/0006-local-development-infrastructure.md)) and Keycloak as the identity provider ([ADR-0013](adr/0013-jwt-resource-server-with-keycloak.md)). For AWS (phase 4), ECS Fargate + Amazon MSK + HealthLake or a containerized HAPI server will be evaluated in a dedicated ADR.

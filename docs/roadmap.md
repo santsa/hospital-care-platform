@@ -19,7 +19,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 3. REST adapter `POST /arrivals`. ✅
 4. FHIR adapter: `Patient` and `Encounter` on HAPI FHIR. ✅
 5. Kafka adapter: publish `PatientArrived`. ✅
-6. Basic Spring Security (JWT, `ADMISSION_CLERK` role).
+6. Basic Spring Security (JWT, `ADMISSION_CLERK` role). ✅
 7. Integration tests with Testcontainers.
 
 ## Phase 3: AI-assisted Manchester triage (`triage-service`) ⏳

@@ -1,6 +1,6 @@
 # ADR-0012: Hospital as encounter service provider
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-16
 
 ## Context

@@ -1,0 +1,58 @@
+{
+  "realm": "hospital-care",
+  "enabled": true,
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      { "name": "ADMISSION_CLERK", "description": "Registers patient arrivals in the emergency department" },
+      { "name": "TRIAGE_NURSE", "description": "Performs Manchester triage" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "hospital-care-cli",
+      "name": "Local development client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admission-clerk",
+      "enabled": true,
+      "firstName": "Alex",
+      "lastName": "Clerk",
+      "email": "admission-clerk@hospitalcare.example",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "admission-clerk", "temporary": false }],
+      "realmRoles": ["ADMISSION_CLERK"]
+    },
+    {
+      "username": "triage-nurse",
+      "enabled": true,
+      "firstName": "Sam",
+      "lastName": "Nurse",
+      "email": "triage-nurse@hospitalcare.example",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "triage-nurse", "temporary": false }],
+      "realmRoles": ["TRIAGE_NURSE"]
+    }
+  ]
+}

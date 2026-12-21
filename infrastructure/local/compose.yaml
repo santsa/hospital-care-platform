@@ -6,6 +6,7 @@
 #   Kafka broker  localhost:9092
 #   HAPI FHIR R4  http://localhost:8090/fhir
 #   Kafka UI      http://localhost:8091
+#   Keycloak      http://localhost:8180 (realm hospital-care, admin console admin/admin)
 
 name: hospital-care-platform
 
@@ -68,6 +69,22 @@ services:
     depends_on:
       kafka:
         condition: service_healthy
+
+  keycloak:
+    image: keycloak/keycloak:26.4.7
+    container_name: hcp-keycloak
+    command: start-dev --import-realm --http-port=8180
+    ports:
+      - "8180:8180"
+    environment:
+      # Local development only: synthetic realm and well-known admin credentials.
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # Tokens are issued for http://localhost:8180 whichever address the request used.
+      KC_HOSTNAME: http://localhost:8180
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
 
 volumes:
   kafka-data:
