@@ -38,6 +38,10 @@ Requirements: Java 21 and Docker (integration tests start Kafka and HAPI FHIR wi
 ./mvnw verify -DskipITs  # without integration tests
 ```
 
+## GitHub Codespaces
+
+The repository includes a dev container (`.devcontainer/devcontainer.json`) with Java 21 and Docker, so the full build, integration tests included, and the local environment run in a codespace. Create one from **Code → Codespaces** on GitHub; a 4-core machine is requested. Then run `./mvnw verify`.
+
 ## Local environment
 
 Requirements: Docker with Compose v2.

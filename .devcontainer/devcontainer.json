@@ -1,0 +1,24 @@
+{
+  "name": "hospital-care-platform",
+  "image": "mcr.microsoft.com/devcontainers/java:3-21",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb"
+  },
+  "forwardPorts": [8080, 8090, 8091, 8180],
+  "portsAttributes": {
+    "8080": { "label": "Arrival service" },
+    "8090": { "label": "HAPI FHIR" },
+    "8091": { "label": "Kafka UI" },
+    "8180": { "label": "Keycloak" }
+  },
+  "postCreateCommand": "./mvnw -q install -DskipTests",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack"]
+    }
+  }
+}
