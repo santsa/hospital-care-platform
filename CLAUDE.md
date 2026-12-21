@@ -28,16 +28,17 @@ Recurring tasks live in `.claude/skills/`:
 
 ## Commands
 
-Requirements: Java 21. Maven is not required; use the wrapper.
+Requirements: Java 21 and Docker (integration tests use Testcontainers). Maven is not required; use the wrapper.
 
 ```bash
-./mvnw verify                                    # build and run all tests, including ArchUnit rules
+./mvnw verify                                    # build and run all tests, including ArchUnit rules and *IT
+./mvnw verify -DskipITs                          # unit tests only, without Docker
 ./mvnw -pl emergency/arrival-service -am verify  # a single service and its dependencies
 ./mvnw install -DskipTests                       # install shared modules once before running a service
 ./mvnw -pl emergency/arrival-service spring-boot:run   # in-memory store
 ./mvnw -pl emergency/arrival-service spring-boot:run -Dspring-boot.run.profiles=local   # HAPI FHIR from compose
 
-docker compose -f infrastructure/local/compose.yaml up -d     # Kafka, HAPI FHIR R4, Kafka UI
+docker compose -f infrastructure/local/compose.yaml up -d     # Kafka, HAPI FHIR R4, Kafka UI, Keycloak
 docker compose -f infrastructure/local/compose.yaml down -v   # stop and discard local data
 ```
 
