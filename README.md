@@ -31,10 +31,11 @@ The platform is designed to grow with new clinical modules (inpatient care, obst
 
 ## Build
 
-Requirements: Java 21.
+Requirements: Java 21 and Docker (integration tests start Kafka and HAPI FHIR with Testcontainers).
 
 ```bash
-./mvnw verify
+./mvnw verify            # unit, architecture and integration tests
+./mvnw verify -DskipITs  # without integration tests
 ```
 
 ## Local environment
