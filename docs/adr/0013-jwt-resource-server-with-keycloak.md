@@ -1,6 +1,6 @@
 # ADR-0013: JWT resource server with Keycloak
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
 
 ## Context
