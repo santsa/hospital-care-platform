@@ -1,6 +1,12 @@
 spring:
   application:
     name: emergency-arrival-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Identity provider that issues access tokens; Keycloak from infrastructure/local by default.
+          issuer-uri: ${HOSPITALCARE_ISSUER_URI:http://localhost:8180/realms/hospital-care}
 hospitalcare:
   fhir:
     # Synthetic hospital used as Encounter.serviceProvider; each deployment sets its own.

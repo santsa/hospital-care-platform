@@ -2,6 +2,7 @@ package com.hospitalcare.emergency.arrival.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Collection;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.GrantedAuthority;
@@ -21,8 +22,7 @@ class SecurityConfigurationTest {
 
         var authentication = configuration.jwtAuthenticationConverter().convert(token);
 
-        assertThat(authentication.getAuthorities())
-                .extracting(GrantedAuthority::getAuthority)
+        assertThat(roles(authentication.getAuthorities()))
                 .containsExactlyInAnyOrder("ROLE_ADMISSION_CLERK", "ROLE_OFFLINE_ACCESS");
     }
 
@@ -32,6 +32,14 @@ class SecurityConfigurationTest {
 
         var authentication = configuration.jwtAuthenticationConverter().convert(token);
 
-        assertThat(authentication.getAuthorities()).isEmpty();
+        assertThat(roles(authentication.getAuthorities())).isEmpty();
+    }
+
+    /** Role authorities only: Spring Security also grants a factor authority (FACTOR_BEARER) to every bearer token. */
+    private static List<String> roles(Collection<? extends GrantedAuthority> authorities) {
+        return authorities.stream()
+                .map(GrantedAuthority::getAuthority)
+                .filter(authority -> authority.startsWith("ROLE_"))
+                .toList();
     }
 }
