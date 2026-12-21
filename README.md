@@ -50,6 +50,19 @@ docker compose -f infrastructure/local/compose.yaml up -d
 | Kafka | `localhost:9092` |
 | HAPI FHIR R4 | http://localhost:8090/fhir |
 | Kafka UI | http://localhost:8091 |
+| Keycloak (realm `hospital-care`) | http://localhost:8180 |
+
+The `hospital-care` realm has two synthetic users, `admission-clerk` and `triage-nurse`, whose password equals the username. An access token for the arrival API:
+
+```bash
+TOKEN=$(curl -s http://localhost:8180/realms/hospital-care/protocol/openid-connect/token \
+  -d grant_type=password -d client_id=hospital-care-cli \
+  -d username=admission-clerk -d password=admission-clerk | jq -r .access_token)
+
+curl -i -X POST http://localhost:8080/arrivals -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"medicalRecordNumber":"MRN-000123","givenName":"Jane","familyName":"Doe","birthDate":"1980-05-17","chiefComplaint":"Chest pain"}'
+```
 
 ## Status
 
