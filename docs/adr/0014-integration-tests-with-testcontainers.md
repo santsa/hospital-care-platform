@@ -1,6 +1,6 @@
 # ADR-0014: Integration tests with Testcontainers
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
 
 ## Context
