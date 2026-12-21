@@ -9,7 +9,7 @@ Building the platform needs Java 21, and since [ADR-0014](0014-integration-tests
 
 ## Decision
 
-The repository includes a dev container definition in `.devcontainer/devcontainer.json`, used by GitHub Codespaces and by any client that supports the Development Containers specification. It is based on the `mcr.microsoft.com/devcontainers/java:3-21` image, adds the `docker-in-docker` feature so Testcontainers and Docker Compose work inside the container, requests 4 CPUs and 8 GB of memory, forwards the ports of the arrival service, HAPI FHIR, Kafka UI and Keycloak, and installs the shared modules after creation.
+The repository includes a dev container definition in `.devcontainer/devcontainer.json`, used by GitHub Codespaces and by any client that supports the Development Containers specification. It is based on the `mcr.microsoft.com/devcontainers/java:3-21-bookworm` image, pinned to Debian 12 because the `docker-in-docker` feature installs Moby packages that are not published for Debian 13 (`trixie`, the default of the `3-21` tag), adds the `docker-in-docker` feature so Testcontainers and Docker Compose work inside the container, requests 4 CPUs and 8 GB of memory, forwards the ports of the arrival service, HAPI FHIR, Kafka UI and Keycloak, and installs the shared modules after creation.
 
 ## Alternatives considered
 
@@ -24,6 +24,7 @@ The repository includes a dev container definition in `.devcontainer/devcontaine
 - ✅ The same definition works with dev container support in local editors.
 - ⚠️ A 4-core codespace consumes the account's Codespaces quota twice as fast as a 2-core one.
 - ⚠️ The first build in a new codespace downloads Maven dependencies and container images.
+- ⚠️ If the dev container fails to build, Codespaces starts a recovery container without Java or Docker; the creation log shows the cause.
 
 ## References
 
