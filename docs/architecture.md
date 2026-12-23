@@ -12,7 +12,7 @@ hospital-care-platform/
 ├── shared-kernel/             Minimal types shared by all modules
 ├── emergency/                 Emergency department module (first module)
 │   ├── arrival-service/       Patient arrival and registration
-│   ├── (triage-service/)      Phase 3: Manchester triage (AI-assisted)
+│   ├── triage-service/        Manchester triage (AI-assisted, phase 3 in progress)
 │   └── (consultation-service/) Phase 4: consultation, prior results, admission decision
 ├── (inpatient/)               Future: inpatient care
 ├── (obstetrics/)              Future: obstetrics
@@ -114,7 +114,7 @@ Example: inpatient care (`inpatient`).
 4. Never import code from `emergency/`. Only `shared-kernel` and event contracts are shared.
 5. Add an ADR and a roadmap section.
 
-An ArchUnit rule will fail the build if a module imports code from another module. It is added with the second service (`triage-service`, phase 3), when there is a second module package to check against.
+An ArchUnit rule in the `HexagonalArchitectureTest` of each service fails the build if a service imports code from another service or module; only `shared-kernel` is allowed.
 
 ## 6. Security
 
