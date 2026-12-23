@@ -30,6 +30,8 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 4. Provider selectable per profile: Claude, Ollama and Bedrock.
 5. Fallback behaviour when the AI is unavailable (rules only).
 6. Publish `PatientTriaged`.
+7. ArchUnit rule that forbids imports between services and modules (architecture, section 5).
+8. `EmergencyEncounter` identity equality and a factory to restore stored encounters, once triage reads encounters back (ADR-0008).
 
 ## Phase 4: Consultation, admission decision and AWS ⏳
 
