@@ -7,6 +7,7 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideOutsideOfPackages;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.onionArchitecture;
 
@@ -70,4 +71,11 @@ class HexagonalArchitectureTest {
                     "tools.jackson..",
                     "jakarta..")
             .allowEmptyShould(true);
+
+    /** Services are isolated: only {@code shared-kernel} may be imported from the rest of the platform. */
+    @ArchTest
+    static final ArchRule service_does_not_import_other_services_or_modules = noClasses()
+            .that().resideInAPackage(BASE + "..")
+            .should().dependOnClassesThat(resideInAPackage("com.hospitalcare..")
+                    .and(resideOutsideOfPackages(BASE + "..", "com.hospitalcare.sharedkernel..")));
 }
