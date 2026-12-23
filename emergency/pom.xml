@@ -17,6 +17,7 @@
 
     <modules>
         <module>arrival-service</module>
-        <!-- Planned: triage-service, consultation-service -->
+        <module>triage-service</module>
+        <!-- Planned: consultation-service -->
     </modules>
 </project>
