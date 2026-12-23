@@ -27,6 +27,11 @@ class PresentationFlowchartTest {
             List.of(RECENT_ONSET, MODERATE_PAIN, PERSISTENT_VOMITING, AIRWAY_COMPROMISE, SEVERE_PAIN));
 
     @Test
+    void is_named_after_the_presenting_complaint() {
+        assertThat(FLOWCHART.name()).isEqualTo("Sample presentation");
+    }
+
+    @Test
     void assigns_the_priority_of_the_discriminator_present() {
         TriageOutcome outcome = FLOWCHART.evaluate(Set.of(MODERATE_PAIN));
 
