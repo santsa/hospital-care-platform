@@ -114,11 +114,11 @@ Example: inpatient care (`inpatient`).
 4. Never import code from `emergency/`. Only `shared-kernel` and event contracts are shared.
 5. Add an ADR and a roadmap section.
 
-ArchUnit tests fail if a module imports code from another module.
+An ArchUnit rule will fail the build if a module imports code from another module. It is added with the second service (`triage-service`, phase 3), when there is a second module package to check against.
 
 ## 6. Security
 
-Spring Security 7 as an OAuth2/JWT resource server. Indicative roles: `ADMISSION_CLERK`, `TRIAGE_NURSE`, `PHYSICIAN`. Introduced at a basic level in phase 2 and extended later.
+Spring Security 7 as an OAuth2/JWT resource server; locally, Keycloak issues the tokens ([ADR-0013](adr/0013-jwt-resource-server-with-keycloak.md)). Roles: `ADMISSION_CLERK` (phase 2), `TRIAGE_NURSE` (phase 3), `PHYSICIAN` (phase 4).
 
 ## 7. Deployment
 
