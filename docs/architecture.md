@@ -58,7 +58,7 @@ Every arrow into Kafka is a published **domain event**. Services never call each
 | 4 | 🟢 Green | Standard | 120 min |
 | 5 | 🔵 Blue | Non-urgent | 240 min |
 
-The Manchester Triage System selects a **presentation flowchart** (e.g. "chest pain") and evaluates its **discriminators** (e.g. "severe pain", "airway compromise") from most to least severe. The first one that applies sets the priority.
+The Manchester Triage System selects a **presentation flowchart** (e.g. "chest pain") and evaluates its **discriminators** (e.g. "severe pain", "airway compromise") from most to least severe. The first one that applies sets the priority. The flowcharts in this repository are simplified examples, not the official ones ([ADR-0016](adr/0016-simplified-triage-flowcharts-in-code.md)).
 
 ## 3. Hexagonal architecture inside each microservice
 

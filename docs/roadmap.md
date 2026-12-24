@@ -24,7 +24,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 
 ## Phase 3: AI-assisted Manchester triage (`triage-service`) 🚧
 
-1. Domain: presentation flowcharts, discriminators and priorities (deterministic, thoroughly tested rules).
+1. Domain: presentation flowcharts, discriminators and priorities (deterministic, thoroughly tested rules). ✅
 2. Consume `PatientArrived` from Kafka.
 3. `TriageAdvisor` port and Spring AI 2.0 adapter.
 4. Provider selectable per profile: Claude, Ollama and Bedrock.
