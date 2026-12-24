@@ -1,6 +1,6 @@
 # ADR-0016: Simplified triage flowcharts defined in code
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-24
 
 ## Context
