@@ -37,6 +37,14 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 
 To be detailed when phase 3 closes. Covers reading `Observation` and `Condition` from FHIR, the admission decision, the `AdmissionDecided` event and AWS deployment.
 
+Integration with external hospital systems (e.g. laboratory results) follows these principles:
+
+- FHIR R4 is the default: systems that support it exchange resources with the platform directly.
+- HL7 v2 is accepted only at the boundary, for systems that do not support FHIR (e.g. `ORU^R01` laboratory results). An integration engine such as Open Integration Engine, the open-source fork of Mirth Connect, translates those messages to FHIR, so no service handles HL7 v2.
+- Kafka remains the channel between the platform's own services.
+
+The integration engine will be confirmed in an ADR when this phase starts.
+
 ## Future modules ⏳
 
 - `inpatient`: inpatient care (consumes `AdmissionDecided`).
