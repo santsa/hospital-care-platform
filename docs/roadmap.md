@@ -37,22 +37,32 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 
 To be detailed when phase 3 closes. Covers reading `Observation` and `Condition` from FHIR, the admission decision, the `AdmissionDecided` event and AWS deployment.
 
-Integrations with external hospital systems, in this order:
+## After the emergency module ⏳
 
-1. **Medical imaging (DICOM)**, as a separate `imaging` module that other modules can reuse. Images stay in a PACS (e.g. Orthanc) and are read over DICOMweb through an outbound adapter; FHIR `ImagingStudy` and `DiagnosticReport` reference them, and a Kafka event announces the result. Only public, anonymized images are used.
-2. **Laboratories**, through an integration engine such as Open Integration Engine, the open-source fork of Mirth Connect. Two channels, one per laboratory, show both standards: one receives HL7 v2 (`ORU^R01`, e.g. clinical chemistry) and the other FHIR R4 (e.g. microbiology). Both deliver FHIR resources to the platform.
+In this order:
 
-Principles for every integration:
+1. `outpatient`: scheduled outpatient consultations, together with the shared clinical record described below. A consultation relies on the patient's history and free-text notes, so it is where AI assistance adds most (e.g. summarizing prior records or drafting the clinical note for the physician to review).
+2. `imaging`: medical imaging (DICOM), reusable by the other modules. Images stay in a PACS (e.g. Orthanc) and are read over DICOMweb through an outbound adapter; FHIR `ImagingStudy` and `DiagnosticReport` reference them, and a Kafka event announces the result. Only public, anonymized images are used.
+3. Laboratory integration, through an integration engine such as Open Integration Engine, the open-source fork of Mirth Connect. Two channels, one per laboratory, show both standards: one receives HL7 v2 (`ORU^R01`, e.g. clinical chemistry) and the other FHIR R4 (e.g. microbiology). Both deliver FHIR resources to the platform.
+4. `inpatient`: inpatient care (consumes `AdmissionDecided`).
+5. `obstetrics`: obstetric emergencies and labour ward.
+6. `primary-care`: primary care and referrals.
 
-- FHIR R4 is the default format. HL7 v2 is accepted only at the boundary and translated to FHIR by the engine, so no service handles it.
-- Kafka remains the channel between the platform's own services.
+Until the laboratory integration exists, the results that the emergency consultation reads are synthetic FHIR resources.
 
-The PACS and the integration engine will be confirmed in ADRs when this work starts.
+### Shared clinical record (openEHR)
 
-## Future modules ⏳
+A long-term clinical record that every module can consult:
 
-- `inpatient`: inpatient care (consumes `AdmissionDecided`).
-- `obstetrics`: obstetric emergencies and labour ward.
-- `primary-care`: primary care and referrals.
+- A dedicated service reacts to the platform's Kafka events, reads the related FHIR resources and stores each clinical document (e.g. a triage or consultation report) as an openEHR `COMPOSITION` in an openEHR server such as EHRbase.
+- Modules read the record through that service, never from the openEHR server directly.
+
+### Principles for data exchange
+
+- FHIR R4 is the exchange format between systems; openEHR is the format of the long-term record. An ADR defines which of the two is authoritative for each kind of data.
+- HL7 v2 is accepted only at the boundary and translated to FHIR by the integration engine, so no service handles it.
+- Kafka remains the channel between the platform's own services. Events keep carrying identifiers, not clinical documents (ADR-0011).
+
+The openEHR server, the PACS and the integration engine will be confirmed in ADRs when each piece of work starts.
 
 See [architecture.md §5](architecture.md#5-adding-a-new-module).
