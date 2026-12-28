@@ -1,0 +1,4 @@
+# Profile "local": connects to the infrastructure in infrastructure/local/compose.yaml.
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092

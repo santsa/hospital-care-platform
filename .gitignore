@@ -15,11 +15,10 @@ target/
 .DS_Store
 Thumbs.db
 
-# Secretos y configuración local
+# Secrets and personal configuration
 .env
 *.local.yml
 *.local.yaml
-application-local.*
 
 # Terraform / AWS
 .terraform/
