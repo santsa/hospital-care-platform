@@ -37,6 +37,18 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 
 To be detailed when phase 3 closes. Covers reading `Observation` and `Condition` from FHIR, the admission decision, the `AdmissionDecided` event and AWS deployment.
 
+Integrations with external hospital systems, in this order:
+
+1. **Medical imaging (DICOM)**, as a separate `imaging` module that other modules can reuse. Images stay in a PACS (e.g. Orthanc) and are read over DICOMweb through an outbound adapter; FHIR `ImagingStudy` and `DiagnosticReport` reference them, and a Kafka event announces the result. Only public, anonymized images are used.
+2. **Laboratories**, through an integration engine such as Open Integration Engine, the open-source fork of Mirth Connect. Two channels, one per laboratory, show both standards: one receives HL7 v2 (`ORU^R01`, e.g. clinical chemistry) and the other FHIR R4 (e.g. microbiology). Both deliver FHIR resources to the platform.
+
+Principles for every integration:
+
+- FHIR R4 is the default format. HL7 v2 is accepted only at the boundary and translated to FHIR by the engine, so no service handles it.
+- Kafka remains the channel between the platform's own services.
+
+The PACS and the integration engine will be confirmed in ADRs when this work starts.
+
 ## Future modules ⏳
 
 - `inpatient`: inpatient care (consumes `AdmissionDecided`).
