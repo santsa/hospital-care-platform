@@ -9,8 +9,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-// No broker runs during this test: listeners are registered but not started.
-@SpringBootTest(properties = "spring.kafka.listener.auto-startup=false")
+// No broker runs during this test: topic creation and listeners are not started.
+@SpringBootTest(properties = {
+    "spring.kafka.admin.auto-create=false",
+    "spring.kafka.listener.auto-startup=false"
+})
 @ActiveProfiles("local")
 class LocalProfileTest {
 
