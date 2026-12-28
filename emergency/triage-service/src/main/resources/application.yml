@@ -1,3 +1,7 @@
 spring:
   application:
     name: emergency-triage-service
+  kafka:
+    consumer:
+      # A new consumer group reads the topic from the start, so arrivals before the first deployment are not missed.
+      auto-offset-reset: earliest
