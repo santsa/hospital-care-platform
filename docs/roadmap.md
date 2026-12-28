@@ -51,8 +51,21 @@ The PACS and the integration engine will be confirmed in ADRs when this work sta
 
 ## Future modules ⏳
 
-- `inpatient`: inpatient care (consumes `AdmissionDecided`).
-- `obstetrics`: obstetric emergencies and labour ward.
-- `primary-care`: primary care and referrals.
+In this order, once the emergency module is complete:
+
+1. `outpatient`: scheduled outpatient consultations. A consultation relies on the patient's history and free-text notes, so it is where AI assistance adds most (e.g. summarizing prior records or drafting the clinical note for the physician to review).
+2. `inpatient`: inpatient care (consumes `AdmissionDecided`).
+3. `obstetrics`: obstetric emergencies and labour ward.
+4. `primary-care`: primary care and referrals.
+
+### Shared clinical record (openEHR)
+
+A long-term clinical record that every module can consult, planned together with `outpatient`:
+
+- A dedicated service reacts to the platform's Kafka events, reads the related FHIR resources and stores each clinical document (e.g. a triage or consultation report) as an openEHR `COMPOSITION` in an openEHR server such as EHRbase.
+- FHIR R4 remains the exchange format between systems; openEHR is the format of the long-term record. Events keep carrying identifiers, not clinical documents (ADR-0011).
+- Modules read the record through that service, never from the openEHR server directly.
+
+The design and the openEHR server will be confirmed in an ADR when this work starts.
 
 See [architecture.md §5](architecture.md#5-adding-a-new-module).

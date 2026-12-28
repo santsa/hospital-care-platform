@@ -14,6 +14,7 @@ hospital-care-platform/
 │   ├── arrival-service/       Patient arrival and registration
 │   ├── triage-service/        Manchester triage (AI-assisted, phase 3 in progress)
 │   └── (consultation-service/) Phase 4: consultation, prior results, admission decision
+├── (outpatient/)              Future: outpatient consultations
 ├── (inpatient/)               Future: inpatient care
 ├── (obstetrics/)              Future: obstetrics
 ├── (primary-care/)            Future: primary care
