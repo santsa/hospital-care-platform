@@ -38,7 +38,7 @@ public final class PresentationFlowchart {
      * @throws IllegalArgumentException if any of them does not belong to this flowchart
      */
     public TriageOutcome evaluate(Set<Discriminator> presentDiscriminators) {
-        presentDiscriminators.forEach(this::requireKnown);
+        requireKnown(presentDiscriminators);
         return new TriageOutcome(discriminators.stream()
                 .filter(presentDiscriminators::contains)
                 .findFirst());
@@ -51,6 +51,10 @@ public final class PresentationFlowchart {
     /** Discriminators from most to least urgent. */
     public List<Discriminator> discriminators() {
         return discriminators;
+    }
+
+    void requireKnown(Set<Discriminator> candidates) {
+        candidates.forEach(this::requireKnown);
     }
 
     private void requireKnown(Discriminator discriminator) {
