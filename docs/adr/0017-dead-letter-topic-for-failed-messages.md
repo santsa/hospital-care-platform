@@ -1,6 +1,6 @@
 # ADR-0017: Dead-letter topic for messages that cannot be processed
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-28
 
 ## Context

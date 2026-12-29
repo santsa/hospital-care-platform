@@ -103,7 +103,7 @@ Rationale: [ADR-0002](adr/0002-hexagonal-architecture.md). The rules are enforce
 | Prior diagnoses | `Condition` |
 | Admission decision | `Encounter.hospitalization` + event |
 
-**AI** is just another outbound adapter (e.g. `port.out.TriageAdvisor`). It suggests; the domain decides. If the LLM is unavailable or returns an inconsistent answer, the service keeps working with the deterministic rules. The provider (Claude, Ollama or Bedrock) is selected through configuration via Spring AI.
+**AI** is just another outbound adapter (e.g. `port.out.TriageAdvisor`). It plays the clinical staff of the simulated circuit, without human confirmation ([ADR-0018](adr/0018-simulated-clinical-staff.md)). In triage it chooses discriminators and the domain rules compute the priority; if no discriminator can be obtained, for example because the LLM is unavailable, the case receives a default priority. The provider (Claude, Ollama or Bedrock) is selected through configuration via Spring AI.
 
 ## 5. Adding a new module
 
@@ -119,7 +119,7 @@ An ArchUnit rule in the `HexagonalArchitectureTest` of each service fails the bu
 
 ## 6. Security
 
-Spring Security 7 as an OAuth2/JWT resource server; locally, Keycloak issues the tokens ([ADR-0013](adr/0013-jwt-resource-server-with-keycloak.md)). Roles: `ADMISSION_CLERK` (phase 2), `TRIAGE_NURSE` (phase 3), `PHYSICIAN` (phase 4).
+Spring Security 7 as an OAuth2/JWT resource server; locally, Keycloak issues the tokens ([ADR-0013](adr/0013-jwt-resource-server-with-keycloak.md)). Roles: `ADMISSION_CLERK`, required to register an arrival. The local realm also defines `TRIAGE_NURSE`, which no endpoint requires: the AI plays the clinical staff (ADR-0018).
 
 ## 7. Deployment
 
