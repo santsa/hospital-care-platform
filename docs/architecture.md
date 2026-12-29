@@ -103,7 +103,7 @@ Rationale: [ADR-0002](adr/0002-hexagonal-architecture.md). The rules are enforce
 | Prior diagnoses | `Condition` |
 | Admission decision | `Encounter.hospitalization` + event |
 
-**AI** is just another outbound adapter (e.g. `port.out.TriageAdvisor`). It suggests; the domain decides. If the LLM is unavailable or returns an inconsistent answer, the service keeps working with the deterministic rules. The provider (Claude, Ollama or Bedrock) is selected through configuration via Spring AI.
+**AI** is just another outbound adapter (e.g. `port.out.TriageAdvisor`). It suggests discriminators, the triage nurse confirms or corrects them, and the domain rules compute the priority ([ADR-0018](adr/0018-nurse-confirms-ai-suggestions.md)). If the LLM is unavailable or returns an inconsistent answer, the nurse selects the discriminators without suggestions and the same rules apply. The provider (Claude, Ollama or Bedrock) is selected through configuration via Spring AI.
 
 ## 5. Adding a new module
 
