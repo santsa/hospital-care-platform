@@ -28,22 +28,22 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 2. Consume `PatientArrived` from Kafka. ✅
 3. `TriageAdvisor` port and Spring AI 2.0 adapter.
 4. Provider selectable per profile: Claude, Ollama and Bedrock.
-5. Fallback behaviour when the AI is unavailable (rules only).
+5. Default priority `URGENT` when no discriminator can be obtained, e.g. because the AI is unavailable (ADR-0018).
 6. Publish `PatientTriaged`.
 7. ArchUnit rule that forbids imports between services and modules (architecture, section 5). ✅
 8. `EmergencyEncounter` identity equality and a factory to restore stored encounters, once triage reads encounters back (ADR-0008).
-9. REST API for the triage nurse: list the open cases, read the suggested discriminators and confirm them (`TRIAGE_NURSE` role, ADR-0018).
-10. Simple web page on top of that API: waiting list with priority colours and confirmation of the discriminators. The front-end technology is decided in an ADR when it starts.
+9. Read-only REST API with the triaged patients, ordered by priority.
+10. Simple web page on top of that API: waiting list with priority colours. The front-end technology is decided in an ADR when it starts.
 
 ## Phase 4: Consultation and admission decision ⏳
 
-To be detailed when phase 3 closes. Covers reading `Observation` and `Condition` from FHIR, the admission decision and the `AdmissionDecided` event.
+To be detailed when phase 3 closes. The AI plays the physician, without human confirmation (ADR-0018). Covers reading `Observation` and `Condition` from FHIR, the admission decision and the `AdmissionDecided` event.
 
 ## After the emergency module ⏳
 
 In this order:
 
-1. `outpatient`: scheduled outpatient consultations, together with the shared clinical record described below. A consultation relies on the patient's history and free-text notes, so it is where AI assistance adds most (e.g. summarizing prior records or drafting the clinical note for the physician to review). Retrieval-augmented generation (RAG) is evaluated here, where clinical guidelines and long histories have to be searched; the triage flowcharts are few enough to fit in the prompt.
+1. `outpatient`: scheduled outpatient consultations, together with the shared clinical record described below. A consultation relies on the patient's history and free-text notes, so it is where AI assistance adds most (e.g. summarizing prior records or drafting the clinical note). Retrieval-augmented generation (RAG) is evaluated here, where clinical guidelines and long histories have to be searched; the triage flowcharts are few enough to fit in the prompt.
 2. Deployment of the platform, in the three stages described below.
 3. `imaging`: medical imaging (DICOM), reusable by the other modules. Images stay in a PACS (e.g. Orthanc) and are read over DICOMweb through an outbound adapter; FHIR `ImagingStudy` and `DiagnosticReport` reference them, and a Kafka event announces the result. Only public, anonymized images are used.
 4. Laboratory integration, through an integration engine such as Open Integration Engine, the open-source fork of Mirth Connect. Two channels, one per laboratory, show both standards: one receives HL7 v2 (`ORU^R01`, e.g. clinical chemistry) and the other FHIR R4 (e.g. microbiology). Both deliver FHIR resources to the platform.
