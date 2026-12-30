@@ -5,3 +5,9 @@ spring:
     consumer:
       # A new consumer group reads the topic from the start, so arrivals before the first deployment are not missed.
       auto-offset-reset: earliest
+  ai:
+    # No AI provider unless a provider profile, such as "ollama", selects one (ADR-0020).
+    model:
+      chat: none
+      embedding: none
+      decision: none

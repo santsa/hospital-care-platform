@@ -13,10 +13,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.ai.chat.client.ChatClient;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 class SpringAiTriageAdvisorTest {
 
@@ -24,7 +27,7 @@ class SpringAiTriageAdvisorTest {
     private static final List<PresentationFlowchart> FLOWCHARTS = FlowchartCatalogue.all();
     private static final Discriminator SEVERE_PAIN = new Discriminator("Severe pain", TriagePriority.VERY_URGENT);
     private static final String NO_FLOWCHART = """
-            {"discriminators": []}""";
+            {"flowchart": "None", "discriminators": []}""";
 
     private final StubChatModel model = new StubChatModel();
     private final SpringAiTriageAdvisor advisor = new SpringAiTriageAdvisor(ChatClient.create(model));
@@ -39,6 +42,18 @@ class SpringAiTriageAdvisorTest {
     }
 
     @Test
+    void accepts_an_answer_wrapped_in_a_markdown_code_block() {
+        model.willAnswer("""
+                ```json
+                {"flowchart": "Chest pain", "discriminators": ["Severe pain"]}
+                ```
+                """);
+
+        assertThat(advisor.suggest(CHIEF_COMPLAINT, FLOWCHARTS))
+                .contains(new TriageSuggestion(FlowchartCatalogue.CHEST_PAIN, Set.of(SEVERE_PAIN)));
+    }
+
+    @Test
     void keeps_a_flowchart_without_recognized_discriminators() {
         model.willAnswer("""
                 {"flowchart": "Chest pain", "discriminators": []}""");
@@ -47,14 +62,9 @@ class SpringAiTriageAdvisorTest {
                 .contains(new TriageSuggestion(FlowchartCatalogue.CHEST_PAIN, Set.of()));
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {
-            NO_FLOWCHART,
-            """
-            {"flowchart": null, "discriminators": []}"""
-    })
-    void returns_no_suggestion_when_the_model_finds_no_suitable_flowchart(String answer) {
-        model.willAnswer(answer);
+    @Test
+    void returns_no_suggestion_when_the_model_finds_no_suitable_flowchart() {
+        model.willAnswer(NO_FLOWCHART);
 
         Optional<TriageSuggestion> suggestion = advisor.suggest("Twisted ankle", FLOWCHARTS);
 
@@ -95,12 +105,19 @@ class SpringAiTriageAdvisorTest {
     }
 
     @Test
-    void allows_the_model_to_answer_without_flowchart() {
+    void lists_the_valid_names_in_the_requested_answer_with_the_flowchart_first() {
         model.willAnswer(NO_FLOWCHART);
 
         advisor.suggest(CHIEF_COMPLAINT, FLOWCHARTS);
 
-        assertThat(model.lastSystemMessage()).contains("\"required\" : [ \"discriminators\" ]");
+        String userMessage = model.lastUserMessage();
+        JsonNode properties = JsonMapper.shared().readTree(userMessage.substring(userMessage.indexOf('{')))
+                .get("properties");
+        assertThat(properties.propertyNames()).containsExactly("flowchart", "discriminators");
+        assertThat(properties.at("/flowchart/enum").valueStream().map(JsonNode::stringValue))
+                .containsExactly("Chest pain", "Shortness of breath", "None");
+        assertThat(properties.at("/discriminators/items/enum").valueStream().map(JsonNode::stringValue))
+                .containsExactlyInAnyOrderElementsOf(discriminatorNames());
     }
 
     @Test
@@ -123,6 +140,10 @@ class SpringAiTriageAdvisorTest {
             {"flowchart": "Chest pain", "discriminators": ["Low oxygen saturation"]}""",
             """
             {"flowchart": "Chest pain"}""",
+            """
+            {"flowchart": null, "discriminators": []}""",
+            """
+            {"flowchart": "None", "discriminators": ["Severe pain"]}""",
             "{}",
             "The patient should be seen soon.",
             ""
@@ -133,5 +154,12 @@ class SpringAiTriageAdvisorTest {
         assertThatThrownBy(() -> advisor.suggest(CHIEF_COMPLAINT, FLOWCHARTS))
                 .isInstanceOf(TriageAdvisorException.class)
                 .hasMessage("The answer of the triage advisor cannot be used");
+    }
+
+    private static Set<String> discriminatorNames() {
+        return FLOWCHARTS.stream()
+                .flatMap(flowchart -> flowchart.discriminators().stream())
+                .map(Discriminator::name)
+                .collect(Collectors.toSet());
     }
 }

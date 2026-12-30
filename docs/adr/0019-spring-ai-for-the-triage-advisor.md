@@ -1,6 +1,6 @@
 # ADR-0019: Spring AI 2.1 with structured answers for the triage advisor
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-30
 
 ## Context

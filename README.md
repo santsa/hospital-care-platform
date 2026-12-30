@@ -69,6 +69,18 @@ curl -i -X POST http://localhost:8080/arrivals -H "Authorization: Bearer $TOKEN"
   -d '{"medicalRecordNumber":"MRN-000123","givenName":"Jane","familyName":"Doe","birthDate":"1980-05-17","chiefComplaint":"Chest pain"}'
 ```
 
+## AI-assisted triage
+
+`triage-service` starts without AI. The `ollama` profile connects it to a remote model of [Ollama Cloud](https://docs.ollama.com/cloud); it needs an API key and neither Docker nor a local model:
+
+```bash
+export OLLAMA_API_KEY=...   # created at https://ollama.com/settings/keys
+./mvnw -pl emergency/triage-service -am verify -Dtest=None -Dit.test=OllamaTriageIT \
+  -Dsurefire.failIfNoSpecifiedTests=false -Dfailsafe.failIfNoSpecifiedTests=false   # triages synthetic complaints
+```
+
+`OLLAMA_MODEL` and `OLLAMA_BASE_URL` select another model or server.
+
 ## Status
 
 Under active development. See the [roadmap](docs/roadmap.md).
