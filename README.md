@@ -16,7 +16,7 @@ The platform is designed to grow with new clinical modules (inpatient care, obst
 |---|---|
 | Language | Java 21 |
 | Framework | Spring Boot 4, Spring Security 7 |
-| AI | Spring AI 2.0 with a configurable provider (Claude, Ollama, Amazon Bedrock) |
+| AI | Spring AI 2.1 with a configurable provider (Claude, Ollama, Amazon Bedrock) |
 | Clinical interoperability | HL7 FHIR R4 (HAPI FHIR) |
 | Messaging | Apache Kafka |
 | Architecture | Hexagonal (ports and adapters), one microservice per workflow stage |

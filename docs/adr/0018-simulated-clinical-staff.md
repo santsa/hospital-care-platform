@@ -1,6 +1,6 @@
 # ADR-0018: The AI plays the clinical staff, without human confirmation
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-29
 
 ## Context
