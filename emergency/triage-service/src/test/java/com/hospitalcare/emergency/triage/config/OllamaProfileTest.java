@@ -7,6 +7,8 @@ import com.hospitalcare.emergency.triage.application.port.out.TriageAdvisor;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.ollama.OllamaChatModel;
+import org.springframework.ai.ollama.api.OllamaChatOptions;
+import org.springframework.ai.ollama.api.ThinkOption;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -28,9 +30,12 @@ class OllamaProfileTest {
     }
 
     @Test
-    void uses_a_small_ollama_model_with_the_least_random_answers() {
+    void uses_a_small_ollama_model_that_answers_directly_and_with_the_least_randomness() {
         assertThat(chatModel).isInstanceOf(OllamaChatModel.class);
-        assertThat(chatModel.getOptions().getModel()).isEqualTo("llama3.2:3b");
-        assertThat(chatModel.getOptions().getTemperature()).isZero();
+        assertThat(chatModel.getOptions()).isInstanceOfSatisfying(OllamaChatOptions.class, options -> {
+            assertThat(options.getModel()).isEqualTo("qwen3:4b");
+            assertThat(options.getTemperature()).isZero();
+            assertThat(options.getThinkOption()).isEqualTo(ThinkOption.ThinkBoolean.DISABLED);
+        });
     }
 }
