@@ -38,6 +38,7 @@ Requirements: Java 21 and Docker (integration tests use Testcontainers). Maven i
 ./mvnw -pl emergency/arrival-service spring-boot:run   # in-memory store
 ./mvnw -pl emergency/arrival-service spring-boot:run -Dspring-boot.run.profiles=local   # HAPI FHIR and Kafka from compose
 ./mvnw -pl emergency/triage-service spring-boot:run -Dspring-boot.run.profiles=local    # Kafka from compose
+./mvnw -pl emergency/triage-service spring-boot:run -Dspring-boot.run.profiles=local,ollama   # also a remote model; needs OLLAMA_API_KEY
 
 docker compose -f infrastructure/local/compose.yaml up -d     # Kafka, HAPI FHIR R4, Kafka UI, Keycloak
 docker compose -f infrastructure/local/compose.yaml down -v   # stop and discard local data

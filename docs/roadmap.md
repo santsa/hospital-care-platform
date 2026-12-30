@@ -27,7 +27,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ planned
 1. Domain: presentation flowcharts, discriminators and priorities (deterministic, thoroughly tested rules). ✅
 2. Consume `PatientArrived` from Kafka. ✅
 3. `TriageAdvisor` port and Spring AI 2.1 adapter. ✅
-4. Provider selectable per profile: Claude, Ollama and Bedrock.
+4. Provider selectable per profile: Ollama ✅, Claude and Bedrock.
 5. Default priority `URGENT` when no discriminator can be obtained, e.g. because the AI is unavailable (ADR-0018).
 6. Publish `PatientTriaged`.
 7. ArchUnit rule that forbids imports between services and modules (architecture, section 5). ✅

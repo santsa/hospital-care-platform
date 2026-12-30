@@ -42,6 +42,18 @@ class SpringAiTriageAdvisorTest {
     }
 
     @Test
+    void accepts_an_answer_wrapped_in_a_markdown_code_block() {
+        model.willAnswer("""
+                ```json
+                {"flowchart": "Chest pain", "discriminators": ["Severe pain"]}
+                ```
+                """);
+
+        assertThat(advisor.suggest(CHIEF_COMPLAINT, FLOWCHARTS))
+                .contains(new TriageSuggestion(FlowchartCatalogue.CHEST_PAIN, Set.of(SEVERE_PAIN)));
+    }
+
+    @Test
     void keeps_a_flowchart_without_recognized_discriminators() {
         model.willAnswer("""
                 {"flowchart": "Chest pain", "discriminators": []}""");
@@ -93,12 +105,14 @@ class SpringAiTriageAdvisorTest {
     }
 
     @Test
-    void restricts_the_answer_to_one_flowchart_or_none_followed_by_known_discriminators() {
+    void lists_the_valid_names_in_the_requested_answer_with_the_flowchart_first() {
         model.willAnswer(NO_FLOWCHART);
 
         advisor.suggest(CHIEF_COMPLAINT, FLOWCHARTS);
 
-        JsonNode properties = JsonMapper.shared().readTree(model.lastOutputSchema()).get("properties");
+        String userMessage = model.lastUserMessage();
+        JsonNode properties = JsonMapper.shared().readTree(userMessage.substring(userMessage.indexOf('{')))
+                .get("properties");
         assertThat(properties.propertyNames()).containsExactly("flowchart", "discriminators");
         assertThat(properties.at("/flowchart/enum").valueStream().map(JsonNode::stringValue))
                 .containsExactly("Chest pain", "Shortness of breath", "None");

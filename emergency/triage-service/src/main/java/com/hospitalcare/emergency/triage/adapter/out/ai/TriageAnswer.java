@@ -6,15 +6,14 @@ import com.hospitalcare.emergency.triage.domain.TriageSuggestion;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import org.jspecify.annotations.Nullable;
 
 /**
  * Answer requested from the model, as JSON.
  *
- * @param flowchart      name of the chosen flowchart; absent when none fits
+ * @param flowchart      name of the chosen flowchart; {@value TriageAnswerConverter#NO_FLOWCHART} when none fits
  * @param discriminators names of the discriminators mentioned in the complaint
  */
-record TriageAnswer(@Nullable String flowchart, List<String> discriminators) {
+record TriageAnswer(String flowchart, List<String> discriminators) {
 
     /**
      * Looks up the names in the flowcharts offered to the model.
@@ -25,7 +24,7 @@ record TriageAnswer(@Nullable String flowchart, List<String> discriminators) {
         if (discriminators == null) {
             throw new IllegalArgumentException("Discriminators are missing");
         }
-        if (flowchart == null) {
+        if (TriageAnswerConverter.NO_FLOWCHART.equals(flowchart) && discriminators.isEmpty()) {
             return Optional.empty();
         }
         PresentationFlowchart chosen = flowcharts.stream()
