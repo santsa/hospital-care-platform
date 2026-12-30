@@ -14,6 +14,7 @@ public interface TriageAdvisor {
      * @param chiefComplaint reason for the visit as reported on arrival; the only patient data the advisor receives
      * @param flowcharts     flowcharts to choose from
      * @return the suggestion, or empty when no flowchart fits
+     * @throws TriageAdvisorException if the advisor gives an answer that cannot be used
      */
     Optional<TriageSuggestion> suggest(String chiefComplaint, List<PresentationFlowchart> flowcharts);
 }
